@@ -1,3 +1,6 @@
+"use client";
+import { useFeedView } from "../modules/newsFeed/FeedView";
+
 // Skeletons for the news feed pages, shaped like the real (green) components.
 
 export const FeedFilterSkeleton = () => (
@@ -10,8 +13,8 @@ export const FeedFilterSkeleton = () => (
   </div>
 );
 
-export const FeedPostSkeleton = () => (
-  <div aria-hidden="true" className="leaf-card mx-auto mb-6 p-4 sm:p-6">
+export const FeedPostSkeleton = ({ compact = false }: { compact?: boolean }) => (
+  <div aria-hidden="true" className={`leaf-card mx-auto p-4 sm:p-6 ${compact ? "" : "mb-6"}`}>
     {/* author */}
     <div className="flex items-center gap-4">
       <div className="skeleton size-12 rounded-full" />
@@ -40,13 +43,21 @@ export const FeedPostSkeleton = () => (
   </div>
 );
 
-export const FeedPostsSkeleton = ({ count = 3 }: { count?: number }) => (
-  <div role="status" aria-label="Loading posts">
-    {Array.from({ length: count }).map((_, idx) => (
-      <FeedPostSkeleton key={idx} />
-    ))}
-  </div>
-);
+export const FeedPostsSkeleton = ({ count = 3 }: { count?: number }) => {
+  // follows the grid / list choice
+  const isGrid = !!useFeedView()?.isGrid;
+  return (
+    <div
+      role="status"
+      aria-label="Loading posts"
+      className={isGrid ? "grid grid-cols-2 gap-6" : ""}
+    >
+      {Array.from({ length: isGrid ? 4 : count }).map((_, idx) => (
+        <FeedPostSkeleton key={idx} compact={isGrid} />
+      ))}
+    </div>
+  );
+};
 
 export const PremiumPromoSkeleton = () => (
   <div aria-hidden="true" className="skeleton h-56 rounded-2xl" />

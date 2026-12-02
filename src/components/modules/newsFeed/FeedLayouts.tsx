@@ -7,6 +7,7 @@ import Streamed from "../../shared/Streamed";
 import FeedSidebar from "./FeedSidebar";
 import { FeedPendingArea, FeedPendingProvider } from "./FeedPending";
 import { FeedFilterSection, FeedPostsSection } from "./FeedSections";
+import { FeedViewProvider, FeedViewToggle } from "./FeedView";
 import HomeHero from "./HomeHero";
 
 /*
@@ -33,14 +34,18 @@ export function HomeFeedLayout({ live = true, searchParams = {} }: TProps) {
       {!isFiltering && <HomeHero live={live} />}
 
       <div id="feed" className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <div className="mx-auto w-full max-w-2xl lg:max-w-none">
-          <div className="mb-6">
-            <h2 className="text-2xl font-semibold text-common-900 sm:text-3xl dark:text-common-50">
-              Latest from the garden
-            </h2>
-            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-              Fresh posts from the Plant Pals community
-            </p>
+        <FeedViewProvider>
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <div>
+              <h2 className="text-2xl font-semibold text-common-900 sm:text-3xl dark:text-common-50">
+                Latest from the garden
+              </h2>
+              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                Fresh posts from the Plant Pals community
+              </p>
+            </div>
+            {/* grid / list switch (hidden when there's no room for 2 columns) */}
+            <FeedViewToggle />
           </div>
 
           <FeedPendingProvider>
@@ -69,7 +74,7 @@ export function HomeFeedLayout({ live = true, searchParams = {} }: TProps) {
               </Streamed>
             </FeedPendingArea>
           </FeedPendingProvider>
-        </div>
+        </FeedViewProvider>
 
         <div className="hidden lg:block">
           <FeedSidebar live={live} />

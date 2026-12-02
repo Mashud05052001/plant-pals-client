@@ -8,6 +8,7 @@ import { useInView } from "react-intersection-observer";
 import NewsFeedAction from "../SignlePost/NewsFeedAction";
 import NewsFeedHeader from "../SignlePost/NewsFeedHeader";
 import PostGallery from "../SignlePost/PostGallery";
+import { useFeedView } from "./FeedView";
 
 type TProps = {
   posts: {
@@ -33,6 +34,8 @@ export default function InfiniteNewsFeed({
   const [currentPage, setCurrentPage] = useState(1);
   const { user } = useUserProvider();
   const loginUserEmail = user?.email || null;
+  // grid = two posts per row (long descriptions are cut short with a fade)
+  const isGrid = !!useFeedView()?.isGrid;
   useEffect(() => {
     const filterPosts = async () => {
       const searchTerm = searchParams?.searchTerm || "";
@@ -74,11 +77,21 @@ export default function InfiniteNewsFeed({
 
   return (
     <div>
-      <div>
+      <div
+        className={
+          isGrid
+            ? "grid grid-cols-2 gap-6 [&_.article-content]:max-h-40 [&_.article-content]:overflow-hidden [&_.article-content]:[mask-image:linear-gradient(to_bottom,black_55%,transparent)]"
+            : ""
+        }
+      >
         {allStaticPosts?.map((post, idx) => (
-          <div key={`${post?._id}-${idx}`}>
-            <div key={post?._id}>
-              <div className="leaf-card leaf-card-hover relative mx-auto mb-6 p-4 sm:p-6">
+          <div key={`${post?._id}-${idx}`} className={isGrid ? "min-w-0" : ""}>
+            <div key={post?._id} className={isGrid ? "h-full" : ""}>
+              <div
+                className={`leaf-card leaf-card-hover relative mx-auto p-4 sm:p-6 ${
+                  isGrid ? "flex h-full flex-col" : "mb-6"
+                }`}
+              >
                 {/* User Info */}
                 <NewsFeedHeader
                   post={post}
@@ -89,13 +102,15 @@ export default function InfiniteNewsFeed({
                 />
                 {/* Post Images */}
                 <PostGallery images={post.images} />
-                {/* Post Actions */}
-                <NewsFeedAction
-                  post={post}
-                  loginUserData={loginUserData}
-                  setAllStaticPosts={setAllStaticPosts}
-                  currentLoginUserEmail={loginUserEmail}
-                />
+                {/* Post Actions (kept at the bottom of the card in grid view) */}
+                <div className={isGrid ? "mt-auto" : ""}>
+                  <NewsFeedAction
+                    post={post}
+                    loginUserData={loginUserData}
+                    setAllStaticPosts={setAllStaticPosts}
+                    currentLoginUserEmail={loginUserEmail}
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -166,11 +181,21 @@ export default function InfiniteNewsFeed({ posts, loginUserData }: TProps) {
 
   return (
     <div>
-      <div>
+      <div
+        className={
+          isGrid
+            ? "grid grid-cols-2 gap-6 [&_.article-content]:max-h-40 [&_.article-content]:overflow-hidden [&_.article-content]:[mask-image:linear-gradient(to_bottom,black_55%,transparent)]"
+            : ""
+        }
+      >
         {allStaticPosts?.map((post, idx) => (
-          <div key={`${post?._id}-${idx}`}>
-            <div key={post?._id}>
-              <div className="leaf-card leaf-card-hover relative mx-auto mb-6 p-4 sm:p-6">
+          <div key={`${post?._id}-${idx}`} className={isGrid ? "min-w-0" : ""}>
+            <div key={post?._id} className={isGrid ? "h-full" : ""}>
+              <div
+                className={`leaf-card leaf-card-hover relative mx-auto p-4 sm:p-6 ${
+                  isGrid ? "flex h-full flex-col" : "mb-6"
+                }`}
+              >
 
                 <NewsFeedHeader
                   post={post}
