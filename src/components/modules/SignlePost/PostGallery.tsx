@@ -1,44 +1,44 @@
 "use client";
-import "lightgallery/css/lg-thumbnail.css";
-import "lightgallery/css/lg-zoom.css";
-import "lightgallery/css/lightgallery.css";
-import lgZoom from "lightgallery/plugins/zoom";
-import LightGallery from "lightgallery/react";
 import Image from "next/image";
-import Link from "next/link";
+import { useState } from "react";
+import PhotoLightbox from "../../UI/PhotoLightbox";
 
 export default function PostGallery({ images }: { images: string[] }) {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  if (!images?.length) return null;
+
   return (
     <div>
-      <LightGallery
-        mode="lg-fade"
-        elementClassNames={`mt-2 gap-2 grid place-items-center
-            ${images.length === 1 ? "grid-cols-1" : "grid-cols-2"} `}
-        speed={300}
-        plugins={[lgZoom]}
+      <div
+        className={`mt-2 grid place-items-center gap-2 ${
+          images.length === 1 ? "grid-cols-1" : "grid-cols-2"
+        }`}
       >
-        {images?.map((image, idx) => (
-          <Link
-            href={image}
+        {images.map((image, idx) => (
+          <button
+            type="button"
             key={idx + 1}
+            onClick={() => setOpenIndex(idx)}
+            aria-label={`Open photo ${idx + 1} of ${images.length}`}
             className={`${
               images.length === 3 && idx === 0 ? "col-span-2" : "col-span-1"
-            } w-full`}
+            } w-full cursor-zoom-in overflow-hidden rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-common-400`}
           >
             <Image
               className={`w-full ${
                 images.length === 4 || images.length === 3
                   ? "h-[220px]"
                   : "h-[300px]"
-              } object-cover object-center rounded-lg`}
+              } rounded-lg object-cover object-center transition-transform duration-500 hover:scale-[1.03]`}
               src={image}
               height={500}
               width={500}
-              alt={`image-${idx}`}
+              alt={`Post photo ${idx + 1}`}
             />
-          </Link>
+          </button>
         ))}
-      </LightGallery>
+      </div>
+      <PhotoLightbox images={images} index={openIndex} onChange={setOpenIndex} altPrefix="Post photo" />
     </div>
   );
 }

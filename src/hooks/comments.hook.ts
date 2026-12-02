@@ -29,7 +29,7 @@ export const useCreateComments = () => {
     mutationKey: ["COMMENTS"],
     mutationFn: async (payload) => await createCommentService(payload),
     onSuccess: (data, payload) => {
-      toast.success("Comments created successfull");
+      toast.success("Comment added");
       queryClient.invalidateQueries(["COMMENTS", payload.post]);
     },
     onError: (error) => {
@@ -49,7 +49,7 @@ export const useUpdateComment = () => {
     mutationFn: async (payload) =>
       await updateCommentService(payload?.payload, payload?.commentId),
     onSuccess: () => {
-      toast.success("Comments updated successfull");
+      toast.success("Comment updated");
     },
     onError: (error) => {
       toast.error(`Failed. ${error?.message}`);
@@ -62,7 +62,7 @@ export const useDeleteComment = () => {
     mutationKey: ["COMMENTS"],
     mutationFn: async (commentId) => await deleteCommentService(commentId),
     onSuccess: () => {
-      toast.success("Comments deleted successfull");
+      toast.success("Comment deleted");
     },
     onError: (error) => {
       toast.error(`Failed. ${error?.message}`);

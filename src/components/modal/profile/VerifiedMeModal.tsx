@@ -41,7 +41,6 @@ const VerifiedMeModal = ({ children, totalUpvoteofUser }: TProps) => {
       cancleUrl: `${envConfig?.baseURL}/profile`,
       totalAmount: 5,
     };
-    console.log(paymentData);
     setContiniousButtonLoading(true);
     handlePaymentHook(paymentData);
     toast.loading("Payment is processing...");
@@ -76,18 +75,18 @@ const VerifiedMeModal = ({ children, totalUpvoteofUser }: TProps) => {
           <div className="text-lg space-y-3">
             <h3>
               Your total upvote is
-              <strong className="ml-1 text-red-600">{totalUpvoteofUser}</strong>
+              <strong className="ml-1 text-common-700 dark:text-common-300">{totalUpvoteofUser}</strong>
             </h3>
             <h4>
               You cannot verify yourself until you received at least
-              <strong className="ml-1 text-red-600">1 upvote</strong>
+              <strong className="ml-1 text-common-700 dark:text-common-300">1 upvote</strong>
             </h4>
           </div>
         ) : (
           <div className="space-y-4">
             <p>
               Verified users cost
-              <strong className="mx-1 text-red-600">$5</strong>
+              <strong className="mx-1 text-common-700 dark:text-common-300">$5</strong>
               per month.
             </p>
 

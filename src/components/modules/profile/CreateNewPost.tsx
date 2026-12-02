@@ -70,8 +70,14 @@ const CreateNewPost = ({ handleTabChange, isUserVerified }: TProps) => {
   }, [isSuccess]);
 
   return (
-    <div className="container max-w-5xl mt-6 dark:bg-gray-800 dark:p-6 rounded-lg">
-      <h1 className="text-xl mb-6 font-bold tracking-wide">Create New Post</h1>
+    <div className="leaf-card mx-auto max-w-5xl p-5 sm:p-8">
+      <span className="eyebrow">🌿 New post</span>
+      <h2 className="mb-1 mt-3 text-2xl font-semibold text-common-900 sm:text-3xl dark:text-common-50">
+        Share something with the community
+      </h2>
+      <p className="mb-8 text-sm text-gray-500 dark:text-gray-400">
+        Add a title, pick a category, write your story and attach at least one photo.
+      </p>
       <PPForm
         onSubmit={onSubmit}
         resolver={zodResolver(createPostSchema)}
@@ -100,16 +106,15 @@ const CreateNewPost = ({ handleTabChange, isUserVerified }: TProps) => {
           isDisabled={isUserVerified}
         >
           <div
-            className={`mt-14 lg:mt-10 flex items-center space-x-4 w-fit  sm:col-span-2 ${
-              !isUserVerified && "opacity-50"
+            className={`mt-14 flex w-fit items-center gap-4 rounded-2xl border border-common-100 bg-common-50/60 px-4 py-3 sm:col-span-2 lg:mt-10 dark:border-gray-800 dark:bg-gray-800/60 ${
+              !isUserVerified ? "opacity-60" : ""
             }`}
           >
-            <p className="font-medium">
-              <strong>Premium Status</strong>
-              <span className="ml-1 text-gray-500 text-sm">
-                (Only visible to verified users if selected)
+            <p className="text-sm">
+              <strong className="text-common-900 dark:text-common-100">Premium post</strong>
+              <span className="ml-1 text-gray-500 dark:text-gray-400">
+                (only verified members can read it)
               </span>
-              :
             </p>
             <Switch
               aria-label="Toggle premium status"

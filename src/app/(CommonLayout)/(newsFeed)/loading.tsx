@@ -1,19 +1,6 @@
-import FilterSkeleton from "@/src/components/shekeleton/FilterSkeleton";
-import SinglePostLoadingSkeleton from "@/src/components/shekeleton/SinglePostLoadingSkeleton";
+import { HomeFeedLayout } from "@/src/components/modules/newsFeed/FeedLayouts";
 
-const Loading = () => {
-  return (
-    <div className="max-w-2xl mx-auto">
-      <div className="space-y-6 mb-8">
-        <FilterSkeleton />
-        {Array.from({ length: 3 }).map((_, idx) => (
-          <div key={idx} className="pb-4">
-            <SinglePostLoadingSkeleton />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-export default Loading;
+// Same layout as the page: real headings, skeletons only for the data parts.
+export default function Loading() {
+  return <HomeFeedLayout live={false} />;
+}

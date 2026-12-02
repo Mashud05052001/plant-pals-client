@@ -74,6 +74,11 @@ html {
     @apply hover:shadow-leaf-lg;
   }
 
+  /* Placeholder block shown while data is loading */
+  .skeleton {
+    @apply animate-pulse rounded-md bg-common-100/80 dark:bg-gray-800;
+  }
+
   /* Small pill label above section titles */
   .eyebrow {
     @apply inline-flex items-center gap-2 rounded-full bg-common-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-common-700 dark:bg-common-900/60 dark:text-common-300;

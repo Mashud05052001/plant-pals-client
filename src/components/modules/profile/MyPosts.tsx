@@ -1,5 +1,6 @@
 "use client";
 import { TPost } from "@/src/types";
+import EmptyState from "../../shared/EmptyState";
 import PostGallery from "../SignlePost/PostGallery";
 import ProfilePostAction from "../SignlePost/ProfilePostAction";
 import ProfilePostHeader from "../SignlePost/ProfilePostHeader";
@@ -33,11 +34,11 @@ const MyPosts = ({ posts }: TProps) => {
           ))}
         </div>
       ) : (
-        <div>
-          <h2 className="text-2xl font-semibold mt-4">
-            You have not create any posts.
-          </h2>
-        </div>
+        <EmptyState
+          emoji="🌱"
+          title={"You haven't shared any posts yet"}
+          message="Open the “Create New Post” tab to share your first plant story with the community."
+        />
       )}
     </div>
   );

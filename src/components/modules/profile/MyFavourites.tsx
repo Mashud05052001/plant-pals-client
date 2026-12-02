@@ -4,6 +4,7 @@ import ProfileFavouritesPostSkeleton from "../../shekeleton/ProfileFavouritesPos
 import PostGallery from "../SignlePost/PostGallery";
 import ProfilePostAction from "../SignlePost/ProfilePostAction";
 import ProfilePostHeader from "../SignlePost/ProfilePostHeader";
+import EmptyState from "../../shared/EmptyState";
 
 type TProps = {
   postIds: string[];
@@ -36,7 +37,13 @@ export default function MyFavourites({ postIds }: TProps) {
 
   // Handle error state
   if (error) {
-    return <div>Error loading posts.</div>;
+    return (
+      <EmptyState
+        emoji="🥀"
+        title={"Couldn't load your favourites"}
+        message="Please refresh the page and try again."
+      />
+    );
   }
 
   // Render posts if available
@@ -77,11 +84,11 @@ export default function MyFavourites({ postIds }: TProps) {
           ))}
         </div>
       ) : (
-        <div>
-          <h2 className="text-2xl font-semibold">
-            You do not have any favourite posts yet.
-          </h2>
-        </div>
+        <EmptyState
+          emoji="🤍"
+          title="No favourites yet"
+          message="Tap the heart on any post in the news feed to save it here."
+        />
       )}
     </div>
   );

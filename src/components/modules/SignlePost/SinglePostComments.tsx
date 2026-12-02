@@ -208,21 +208,27 @@ const SinglePostComments = ({ postId }: TProps) => {
                           </>
                         ) : (
                           <>
-                            <p className="cursor-pointer">
-                              <MdModeEdit
-                                className="size-6 hover:text-blue-600 duration-100 dark:hover:text-blue-400"
-                                onClick={() => {
-                                  setEditingCommentId(comment?._id);
-                                  setEditedCommentText(comment?.message);
-                                }}
-                              />
-                            </p>
-                            <p>
-                              <IoTrashSharp
-                                className="size-6 hover:text-red-600 duration-100 cursor-pointer dark:hover:text-red-400"
-                                onClick={() => deleteAComment(comment?._id)}
-                              />
-                            </p>
+                            <button
+                              type="button"
+                              aria-label="Edit comment"
+                              title="Edit comment"
+                              className="rounded-md p-1 text-gray-500 transition-colors hover:text-blue-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-common-400 dark:hover:text-blue-400"
+                              onClick={() => {
+                                setEditingCommentId(comment?._id);
+                                setEditedCommentText(comment?.message);
+                              }}
+                            >
+                              <MdModeEdit className="size-5" aria-hidden="true" />
+                            </button>
+                            <button
+                              type="button"
+                              aria-label="Delete comment"
+                              title="Delete comment"
+                              className="rounded-md p-1 text-gray-500 transition-colors hover:text-red-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-300 dark:hover:text-red-400"
+                              onClick={() => deleteAComment(comment?._id)}
+                            >
+                              <IoTrashSharp className="size-5" aria-hidden="true" />
+                            </button>
                           </>
                         )}
                       </div>

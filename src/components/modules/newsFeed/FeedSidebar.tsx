@@ -1,6 +1,7 @@
-import Link from "next/link";
 import { LuDroplets, LuLeaf, LuSun } from "react-icons/lu";
-import { RiVipCrown2Line } from "react-icons/ri";
+import { PremiumPromoSkeleton } from "../../shekeleton/FeedSkeletons";
+import Streamed from "../../shared/Streamed";
+import { PremiumPromo } from "./FeedSections";
 
 const tips = [
   { icon: LuDroplets, title: "Water deeply, not often", text: "Most houseplants prefer a thorough soak once the top 2–3 cm of soil is dry." },
@@ -12,11 +13,11 @@ const tips = [
 ];
 
 type TProps = {
-  isLoggedIn: boolean;
-  isVerified: boolean;
+  // false inside loading.tsx: show a placeholder for the premium card
+  live?: boolean;
 };
 
-export default function FeedSidebar({ isLoggedIn, isVerified }: TProps) {
+export default function FeedSidebar({ live = true }: TProps) {
   // same tip for everyone on a given day
   const tip = tips[Math.floor(Date.now() / 86_400_000) % tips.length];
   const TipIcon = tip.icon;
@@ -36,22 +37,10 @@ export default function FeedSidebar({ isLoggedIn, isVerified }: TProps) {
         </div>
       </div>
 
-      {!isVerified && (
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-common-700 to-common-900 p-6 text-white shadow-leaf-lg">
-          <div aria-hidden="true" className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-leaf-400/20 blur-2xl" />
-          <RiVipCrown2Line className="size-7 text-amber-300" />
-          <h3 className="mt-3 font-display text-xl font-semibold">Unlock premium stories</h3>
-          <p className="mt-2 text-sm leading-relaxed text-common-100/90">
-            Get verified to read premium care guides and show the badge on your profile.
-          </p>
-          <Link
-            href={isLoggedIn ? "/profile" : "/login?redirect=/profile"}
-            className="mt-5 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-common-800 transition hover:bg-common-50"
-          >
-            {isLoggedIn ? "Get verified" : "Log in to get verified"}
-          </Link>
-        </div>
-      )}
+      {/* depends on who is logged in, so it streams in */}
+      <Streamed live={live} fallback={<PremiumPromoSkeleton />}>
+        <PremiumPromo />
+      </Streamed>
     </aside>
   );
 }

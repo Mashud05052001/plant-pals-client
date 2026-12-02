@@ -1,12 +1,19 @@
 import Link from "next/link";
-import { LuArrowRight, LuImage, LuSprout, LuUsers } from "react-icons/lu";
+import { LuImage, LuSprout, LuUsers } from "react-icons/lu";
+import Streamed from "../../shared/Streamed";
+import {
+  HeroCategoryCount,
+  HeroGreeting,
+  HeroPostCount,
+  HeroPrimaryAction,
+} from "./FeedSections";
 
 type TProps = {
-  isLoggedIn: boolean;
-  userName?: string;
-  totalPosts?: number;
-  totalCategories?: number;
+  // false inside loading.tsx: show placeholders for the data-driven bits
+  live?: boolean;
 };
+
+const CountSkeleton = () => <span className="skeleton mt-1 inline-block h-8 w-12 align-middle" />;
 
 // Leaf shape reused in the illustration
 const Leaf = ({ className = "" }: { className?: string }) => (
@@ -15,8 +22,7 @@ const Leaf = ({ className = "" }: { className?: string }) => (
   </svg>
 );
 
-export default function HomeHero({ isLoggedIn, userName, totalPosts, totalCategories }: TProps) {
-  const firstName = userName?.split(" ")[0];
+export default function HomeHero({ live = true }: TProps) {
   return (
     <section className="relative overflow-hidden rounded-4xl border border-common-100 bg-gradient-to-br from-common-50 via-white to-cream-100 px-6 py-10 shadow-leaf sm:px-10 sm:py-14 lg:px-14 dark:border-gray-800 dark:from-common-950/70 dark:via-gray-900 dark:to-gray-950">
       {/* soft glow blobs */}
@@ -28,7 +34,9 @@ export default function HomeHero({ isLoggedIn, userName, totalPosts, totalCatego
         <div className="animate-fade-up">
           <span className="eyebrow">
             <LuSprout className="size-3.5" />
-            {firstName ? `Welcome back, ${firstName}` : "A community for plant lovers"}
+            <Streamed live={live} fallback={<span className="skeleton inline-block h-3 w-40 bg-common-200/80" />}>
+              <HeroGreeting />
+            </Streamed>
           </span>
           <h1 className="mt-5 text-4xl font-semibold leading-[1.1] text-common-900 sm:text-5xl lg:text-6xl dark:text-common-50">
             Grow together,
@@ -41,13 +49,9 @@ export default function HomeHero({ isLoggedIn, userName, totalPosts, totalCatego
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link
-              href={isLoggedIn ? "/profile" : "/register"}
-              className="inline-flex items-center gap-2 rounded-full bg-common-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-common-600/25 transition hover:-translate-y-0.5 hover:bg-common-700 dark:bg-common-500 dark:text-common-950 dark:hover:bg-common-400"
-            >
-              {isLoggedIn ? "Share a post" : "Join the community"}
-              <LuArrowRight className="size-4" />
-            </Link>
+            <Streamed live={live} fallback={<span className="skeleton inline-block h-11 w-48 rounded-full" />}>
+              <HeroPrimaryAction />
+            </Streamed>
             <Link
               href="/gallery"
               className="inline-flex items-center gap-2 rounded-full border border-common-200 bg-white/80 px-6 py-3 text-sm font-semibold text-common-800 transition hover:-translate-y-0.5 hover:border-common-300 hover:bg-white dark:border-gray-700 dark:bg-gray-800/60 dark:text-common-200 dark:hover:bg-gray-800"
@@ -62,13 +66,17 @@ export default function HomeHero({ isLoggedIn, userName, totalPosts, totalCatego
             <div className="rounded-2xl border border-common-100 bg-white/70 px-4 py-3 dark:border-gray-800 dark:bg-gray-900/60">
               <dt className="text-xs font-medium text-gray-500 dark:text-gray-400">Garden stories</dt>
               <dd className="mt-1 font-display text-2xl font-semibold text-common-800 dark:text-common-200">
-                {totalPosts ?? "—"}
+                <Streamed live={live} fallback={<CountSkeleton />}>
+                  <HeroPostCount />
+                </Streamed>
               </dd>
             </div>
             <div className="rounded-2xl border border-common-100 bg-white/70 px-4 py-3 dark:border-gray-800 dark:bg-gray-900/60">
               <dt className="text-xs font-medium text-gray-500 dark:text-gray-400">Topics to explore</dt>
               <dd className="mt-1 font-display text-2xl font-semibold text-common-800 dark:text-common-200">
-                {totalCategories ?? "—"}
+                <Streamed live={live} fallback={<CountSkeleton />}>
+                  <HeroCategoryCount />
+                </Streamed>
               </dd>
             </div>
           </dl>

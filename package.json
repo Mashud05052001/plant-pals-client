@@ -43,7 +43,6 @@
     "intl-messageformat": "^10.5.0",
     "jwt-decode": "^4.0.0",
     "leaflet": "^1.9.4",
-    "lightgallery": "^2.7.2",
     "lucide-react": "^0.451.0",
     "moment": "^2.30.1",
     "nexios-http": "^1.1.21",

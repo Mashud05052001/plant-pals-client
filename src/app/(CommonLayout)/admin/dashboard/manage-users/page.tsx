@@ -4,13 +4,17 @@ import TableSkeleton from "@/src/components/shekeleton/TableSkeleton";
 import envConfig from "@/src/config/envConfig";
 import { useUserProvider } from "@/src/context/user.provider";
 import {
+  ADMIN_USERS_PAGE_SIZE,
   useChangeUserRole,
   useGetAllUsersForAdmin,
-} from "@/src/hooks/user.mutate.hook"; // Create a hook for changing user roles
+} from "@/src/hooks/user.mutate.hook";
+import useDebounce from "@/src/hooks/debounce.hook";
 import { TAllUser } from "@/src/types";
 import {
   Button,
   Chip,
+  Input,
+  Pagination,
   Table,
   TableBody,
   TableCell,
@@ -22,8 +26,9 @@ import {
 } from "@nextui-org/react";
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { FaLongArrowAltDown, FaLongArrowAltUp } from "react-icons/fa";
+import { LuSearch } from "react-icons/lu";
 
 const columns = [
   { name: "NAME", uid: "name" },
@@ -36,8 +41,18 @@ const columns = [
 type ColumnKey = keyof TAllUser | "actions" | "role" | "verified";
 
 const ManageUsers = () => {
+  const [page, setPage] = useState(1);
+  const [searchInput, setSearchInput] = useState("");
+  const searchTerm = useDebounce(searchInput).trim();
   const { data: allUsersData, isLoading: alluserdataLoading } =
-    useGetAllUsersForAdmin();
+    useGetAllUsersForAdmin(page, searchTerm);
+  const totalUsers = allUsersData?.meta?.totalData ?? 0;
+  const totalPages = Math.max(
+    1,
+    Math.ceil(totalUsers / ADMIN_USERS_PAGE_SIZE)
+  );
+  // back to page 1 whenever the search changes
+  useEffect(() => setPage(1), [searchTerm]);
   const { user: currentloginUser } = useUserProvider();
   const isMe = (userEmail: string) => userEmail === currentloginUser?.email;
 
@@ -185,32 +200,70 @@ const ManageUsers = () => {
       isSuccess,
     ]
   );
-  if (alluserdataLoading) {
+  if (alluserdataLoading && !allUsersData) {
     return <TableSkeleton />;
   }
-  if (isChangingRoleLoading) return <TableSkeleton loadingTxt="Updating" />;
+  const firstShown = totalUsers === 0 ? 0 : (page - 1) * ADMIN_USERS_PAGE_SIZE + 1;
+  const lastShown = Math.min(page * ADMIN_USERS_PAGE_SIZE, totalUsers);
   return (
-    <Table aria-label="Manage users table">
-      <TableHeader columns={columns}>
-        {(column) => (
-          <TableColumn
-            key={column.uid}
-            align={column.uid === "actions" ? "center" : "start"}
-          >
-            {column?.name}
-          </TableColumn>
-        )}
-      </TableHeader>
-      <TableBody items={!alluserdataLoading && allUsersData?.data}>
-        {(user) => (
-          <TableRow key={user._id}>
-            {(columnKey) => (
-              <TableCell>{renderCell(user, columnKey as ColumnKey)}</TableCell>
-            )}
-          </TableRow>
-        )}
-      </TableBody>
-    </Table>
+    <div className="space-y-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <Input
+          aria-label="Search users by name or email"
+          placeholder="Search by name or email…"
+          value={searchInput}
+          onValueChange={setSearchInput}
+          isClearable
+          onClear={() => setSearchInput("")}
+          startContent={<LuSearch className="size-4 text-common-600" />}
+          className="sm:max-w-xs"
+          classNames={{ inputWrapper: "rounded-xl border border-common-100 bg-white shadow-none dark:border-gray-800 dark:bg-gray-900" }}
+        />
+        <p className="text-sm text-gray-500 dark:text-gray-400">
+          {totalUsers === 0
+            ? "No users found"
+            : `Showing ${firstShown}–${lastShown} of ${totalUsers} users`}
+        </p>
+      </div>
+
+      <Table aria-label="Manage users table" className={isChangingRoleLoading ? "opacity-60" : ""}>
+        <TableHeader columns={columns}>
+          {(column) => (
+            <TableColumn
+              key={column.uid}
+              align={column.uid === "actions" ? "center" : "start"}
+            >
+              {column?.name}
+            </TableColumn>
+          )}
+        </TableHeader>
+        <TableBody
+          items={allUsersData?.data || []}
+          emptyContent={searchTerm ? "No users match your search." : "No users yet."}
+        >
+          {(user) => (
+            <TableRow key={user._id}>
+              {(columnKey) => (
+                <TableCell>{renderCell(user, columnKey as ColumnKey)}</TableCell>
+              )}
+            </TableRow>
+          )}
+        </TableBody>
+      </Table>
+
+      {totalPages > 1 && (
+        <div className="flex justify-center">
+          <Pagination
+            aria-label="User list pages"
+            total={totalPages}
+            page={page}
+            onChange={setPage}
+            showControls
+            color="success"
+          />
+        </div>
+      )}
+    </div>
   );
 };
 

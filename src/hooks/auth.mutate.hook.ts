@@ -98,7 +98,7 @@ export const useSendContactEmail = () => {
   return useMutation<any, Error, FieldValues, unknown>({
     mutationFn: async (payload: FieldValues) => await sendContactEmail(payload),
     onSuccess: () => {
-      toast.success("Contact email send successfull");
+      toast.success("Message sent! We'll get back to you soon.");
     },
     onError: (error) => {
       toast.error(`Failed. ${error?.message}`);

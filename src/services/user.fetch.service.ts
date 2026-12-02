@@ -88,10 +88,9 @@ export const getAllUsersInfo = async () => {
 };
 
 export const getAllPaymentsInfo = async () => {
+  // admin view: always fresh, never a cached copy
   const response = await nexiosInstance.get("/payment", {
-    next: {
-      revalidate: 30,
-    },
+    cache: "no-store",
   });
   const userData = response.data as TSuccess<TPayment[]>;
   return userData?.data;

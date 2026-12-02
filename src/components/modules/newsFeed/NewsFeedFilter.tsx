@@ -4,29 +4,47 @@ import { Input } from "@nextui-org/input";
 import { SearchIcon } from "../../icons";
 import { TCategory } from "@/src/types";
 import { Select, SelectItem } from "@nextui-org/select";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useTransition } from "react";
 import useDebounce from "@/src/hooks/debounce.hook";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useFeedPending } from "./FeedPending";
 
 const NewsFeedFilter = ({ allCategories }: { allCategories: TCategory[] }) => {
-  const [selectedCategory, setSelectedCategory] = useState("");
-  const [searchKeyword, setSearchKeyword] = useState("");
-  const debounceKeyword = useDebounce(searchKeyword).split(" ").join("+");
+  const searchParams = useSearchParams();
+  // start from the URL, so a shared/bookmarked search link keeps its filter
+  const [selectedCategory, setSelectedCategory] = useState(
+    searchParams.get("category") || ""
+  );
+  const [searchKeyword, setSearchKeyword] = useState(
+    searchParams.get("searchTerm") || ""
+  );
+  const debounceKeyword = useDebounce(searchKeyword).trim();
   const router = useRouter();
   const pathname = usePathname();
+  const [, localStartTransition] = useTransition();
+  const startTransition = useFeedPending()?.startTransition ?? localStartTransition;
 
   useEffect(() => {
     const params = new URLSearchParams();
     if (debounceKeyword) params.set("searchTerm", debounceKeyword);
     if (selectedCategory) params.set("category", selectedCategory);
     const queryString = params.toString();
-    if (queryString) {
-      router.replace(`?${queryString}`);
-    } else {
-      router.replace(pathname);
-    }
-  }, [debounceKeyword, selectedCategory, router]);
-  useEffect(() => {}, [selectedCategory, debounceKeyword]);
+    // nothing changed (e.g. first render) — don't reload the page
+    if (queryString === searchParams.toString()) return;
+    // the posts list shows its skeleton until the new results arrive
+    startTransition(() => {
+      if (queryString) {
+        router.replace(`?${queryString}`, { scroll: false });
+      } else {
+        // Next 14.2 reuses the filtered page from its client cache when going
+        // back to the bare path, so ask the server for the full feed again
+        router.replace(pathname, { scroll: false });
+        router.refresh();
+      }
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debounceKeyword, selectedCategory]);
+
   return (
     <div className="leaf-card grid grid-cols-1 gap-3 p-3 sm:grid-cols-[1fr_220px]">
       <div>
@@ -45,7 +63,8 @@ const NewsFeedFilter = ({ allCategories }: { allCategories: TCategory[] }) => {
             <SearchIcon size={18} className="mr-1 text-common-600 dark:text-common-400" />
           }
           type="search"
-          onChange={(e) => setSearchKeyword(e.target.value)}
+          value={searchKeyword}
+          onValueChange={setSearchKeyword}
         />
       </div>
       <div>
@@ -61,6 +80,7 @@ const NewsFeedFilter = ({ allCategories }: { allCategories: TCategory[] }) => {
               "h-12 min-h-12 rounded-xl border border-common-100 bg-common-50/60 shadow-none data-[hover=true]:bg-common-50 dark:border-gray-800 dark:bg-gray-800/60",
             value: "text-sm",
           }}
+          selectedKeys={selectedCategory ? [selectedCategory] : []}
           onChange={(e) => setSelectedCategory(e.target.value)}
         >
           {allCategories.map((category) => (

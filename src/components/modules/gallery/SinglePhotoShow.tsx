@@ -1,11 +1,7 @@
 "use client";
-import "lightgallery/css/lg-thumbnail.css";
-import "lightgallery/css/lg-zoom.css";
-import "lightgallery/css/lightgallery.css";
-import lgZoom from "lightgallery/plugins/zoom";
-import LightGallery from "lightgallery/react";
 import Image from "next/image";
-import Link from "next/link";
+import { useState } from "react";
+import PhotoLightbox from "../../UI/PhotoLightbox";
 
 type TProps = {
   imgUrl: string;
@@ -13,17 +9,24 @@ type TProps = {
 };
 
 export default function SinglePhotoShow({ idx, imgUrl }: TProps) {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
   return (
-    <LightGallery mode="lg-fade" speed={300} plugins={[lgZoom]}>
-      <Link href={imgUrl} key={idx + 1}>
+    <>
+      <button
+        type="button"
+        onClick={() => setOpenIndex(0)}
+        aria-label={`Open gallery photo ${idx + 1}`}
+        className="block w-full cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-common-400"
+      >
         <Image
           src={imgUrl}
-          alt={`Image`}
+          alt={`Gallery photo ${idx + 1}`}
           width={500}
           height={500}
-          className="w-full cursor-zoom-in transition-transform duration-500 hover:scale-[1.04]"
+          className="w-full transition-transform duration-500 hover:scale-[1.04]"
         />
-      </Link>
-    </LightGallery>
+      </button>
+      <PhotoLightbox images={[imgUrl]} index={openIndex} onChange={setOpenIndex} altPrefix="Gallery photo" />
+    </>
   );
 }

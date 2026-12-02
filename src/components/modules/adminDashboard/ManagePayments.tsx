@@ -38,6 +38,16 @@ const ManagePayments = ({ allPayments }: { allPayments: TPayment[] }) => {
     (payment: TPayment, columnKey: ColumnKey) => {
       switch (columnKey) {
         case "user":
+          // payment records are kept after a member deletes their account
+          if (!(payment?.user as TUser)?._id) {
+            return (
+              <NextUser
+                avatarProps={{ radius: "lg", name: "?" }}
+                name={<strong className="text-gray-500">Deleted user</strong>}
+                description="Account no longer exists"
+              />
+            );
+          }
           return (
             <Link
               href={

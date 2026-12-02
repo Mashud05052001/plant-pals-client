@@ -14,7 +14,7 @@ export const useGetUserDashboard = (year: number = moment().year()) => {
       return userData?.data;
     },
     onError: () => {
-      toast.error(`Failed to retrived data`);
+      toast.error(`Failed to load data`);
     },
     cacheTime: 1000 * 60 * 3,
   });

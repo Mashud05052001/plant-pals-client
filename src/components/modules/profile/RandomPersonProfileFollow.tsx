@@ -28,7 +28,6 @@ import { useUserProvider } from "@/src/context/user.provider";
 import { useFollowUser } from "@/src/hooks/user.mutate.hook";
 import { TUser } from "@/src/types";
 import { Button } from "@nextui-org/react";
-import { Tooltip } from "@nextui-org/tooltip";
 import { useEffect, useState } from "react";
 
 type TProps = {
@@ -66,8 +65,8 @@ const RandomPersonProfileFollow = ({
   const handleFollow = (value: "add" | "remove") => {
     const confirm = window.confirm(
       value === "add"
-        ? `Are you sure to follow the ${profileUserName}?`
-        : `Are you sure to unfollow the ${profileUserName}?`
+        ? `Follow ${profileUserName}?`
+        : `Unfollow ${profileUserName}?`
     );
     if (confirm) {
       handleFollowingUser(profileUserId);
@@ -77,27 +76,33 @@ const RandomPersonProfileFollow = ({
   return (
     <div>
       {isPostUserFollowing ? (
-        <Tooltip content="Already followed. Click to unfollow" closeDelay={50}>
-          <Button
-            size="sm"
-            className="bg-gray-200 dark:bg-gray-600 dark:text-gray-200  px-3 py-1 rounded-lg font-semibold cursor-pointer text-xs h-7"
-            isLoading={isFollowingLoading}
-            onClick={() => handleFollow("remove")}
-          >
-            Followed
-          </Button>
-        </Tooltip>
+        // shows "Following"; on hover/focus it turns into "Unfollow"
+        <Button
+          size="sm"
+          radius="full"
+          aria-label={`Unfollow ${profileUserName}`}
+          className="group h-8 min-w-28 border border-common-200 bg-white px-4 text-xs font-semibold text-common-800 hover:border-red-200 hover:bg-red-50 hover:text-red-600 data-[focus-visible=true]:border-red-200 dark:border-gray-700 dark:bg-gray-800 dark:text-common-200 dark:hover:bg-red-950/40 dark:hover:text-red-300"
+          isLoading={isFollowingLoading}
+          onClick={() => handleFollow("remove")}
+        >
+          <span className="group-hover:hidden group-data-[focus-visible=true]:hidden">
+            ✓ Following
+          </span>
+          <span className="hidden group-hover:inline group-data-[focus-visible=true]:inline">
+            Unfollow
+          </span>
+        </Button>
       ) : (
-        <Tooltip content="Click to follow" closeDelay={50}>
-          <Button
-            size="sm"
-            className="bg-blue-500 text-white px-3 py-1 rounded-lg font-semibold cursor-pointer text-xs h-7"
-            isLoading={isFollowingLoading}
-            onClick={() => handleFollow("add")}
-          >
-            Follow
-          </Button>
-        </Tooltip>
+        <Button
+          size="sm"
+          radius="full"
+          aria-label={`Follow ${profileUserName}`}
+          className="h-8 min-w-28 bg-common-600 px-4 text-xs font-semibold text-white shadow-md shadow-common-600/20 hover:bg-common-700 dark:bg-common-500 dark:text-common-950"
+          isLoading={isFollowingLoading}
+          onClick={() => handleFollow("add")}
+        >
+          + Follow
+        </Button>
       )}
     </div>
   );

@@ -24,14 +24,26 @@ export default function ProfileTabs({ userData }: TProps) {
         onSelectionChange={(key) =>
           handleTabChange(key as "posts" | "favourites" | "create_post")
         }
-        className="grid sm:flex"
+        variant="light"
+        radius="full"
+        color="success"
+        classNames={{
+          base: "w-full sm:w-auto",
+          tabList:
+            "leaf-card w-full gap-1 overflow-x-auto p-1.5 sm:w-fit",
+          tab: "h-10 px-5",
+          tabContent:
+            "font-medium text-gray-600 group-data-[selected=true]:text-white dark:text-gray-300 dark:group-data-[selected=true]:text-common-950",
+          cursor: "bg-common-600 shadow-md shadow-common-600/20 dark:bg-common-500",
+          panel: "px-0 pt-6",
+        }}
       >
-        <Tab key="posts" title={<p className="px-8 font-medium">My Posts</p>}>
+        <Tab key="posts" title={<p className="font-medium">My Posts</p>}>
           <MyPosts posts={userData?.myPosts as TPost[]} />
         </Tab>
         <Tab
           key="favourites"
-          title={<p className="px-8 font-medium">Favourites</p>}
+          title={<p className="font-medium">Favourites</p>}
         >
           <MyFavourites
             postIds={userData?.favouritePosts as string[]}
@@ -40,7 +52,7 @@ export default function ProfileTabs({ userData }: TProps) {
         </Tab>
         <Tab
           key="create_post"
-          title={<p className="px-8 font-medium">Create New Post</p>}
+          title={<p className="font-medium">Create New Post</p>}
         >
           <CreateNewPost
             handleTabChange={handleTabChange}

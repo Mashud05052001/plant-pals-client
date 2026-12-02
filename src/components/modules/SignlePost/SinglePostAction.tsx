@@ -54,7 +54,7 @@ export default function SinglePostAction({
       return (
         <button
           className="text-gray-500 hover:text-blue-500 cursor-default"
-          onClick={() => toast.error("You cann't upvote your own post")}
+          onClick={() => toast.error("You can't upvote your own post")}
         >
           {upvoteButtonInnerElem}
         </button>
@@ -63,8 +63,8 @@ export default function SinglePostAction({
     if (type === "voted") {
       const toastMessage =
         hasVoted?.value === 1
-          ? "You already upvote this post. Cann't upvote again"
-          : "You already downvote this post. Cann't change to upvote";
+          ? "You already upvoted this post"
+          : "You already downvoted this post, so you can't upvote it";
       return (
         <button
           className={` cursor-default ${
@@ -105,7 +105,7 @@ export default function SinglePostAction({
       return (
         <button
           className="text-gray-500 hover:text-red-500 cursor-default"
-          onClick={() => toast.error("You cann't downvote your own post")}
+          onClick={() => toast.error("You can't downvote your own post")}
         >
           {downvoteButtonInnerElem}
         </button>
@@ -114,8 +114,8 @@ export default function SinglePostAction({
     if (type === "voted") {
       const toastMessage =
         hasVoted?.value === -1
-          ? "You already downvote this post. Cann't downvote again"
-          : "You already upvote this post. Cann't change to downvote";
+          ? "You already downvoted this post"
+          : "You already upvoted this post, so you can't downvote it";
       return (
         <button
           className={`cursor-default ${
