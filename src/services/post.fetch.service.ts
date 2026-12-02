@@ -45,12 +45,28 @@ export const getNewsFeed = async (
   return data?.data || { data: [], meta: {} };
 };
 
-export const getSinglePost = async (postId: string) => {
-  const response = await nexiosInstance.get(`/posts/${postId}`, {
-    next: {
-      tags: ["singlePost"],
-    },
-  });
-  const data = response.data as TSuccess<TPost>;
-  return data?.data;
+// Returns the post, or why it could not be shown. nexios does not throw on
+// 4xx responses, so the server's answer is inspected here.
+export const getSinglePost = async (
+  postId: string
+): Promise<{ post?: TPost; premiumLocked: boolean }> => {
+  try {
+    const response = await nexiosInstance.get(`/posts/${postId}`, {
+      next: {
+        tags: ["singlePost"],
+      },
+    });
+    const data = response.data as TSuccess<TPost> & { message?: string };
+    if (data?.success && data?.data) {
+      return { post: data.data, premiumLocked: false };
+    }
+    return {
+      premiumLocked:
+        (response as { status?: number })?.status === 403 ||
+        /premium/i.test(data?.message || ""),
+    };
+  } catch (error) {
+    const message = (error as Error)?.message || "";
+    return { premiumLocked: /premium|403/i.test(message) };
+  }
 };

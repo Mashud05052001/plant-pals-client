@@ -87,9 +87,12 @@ const ProfileHeader = ({
                 </VerifiedMeModal>
               )}
             </div>
-            <h4 className="font-medium text-center lg:text-left mb-3">
-              {userData?.email}
-            </h4>
+            {/* email is private: the server only sends it for your own profile */}
+            {userData?.email && (
+              <h4 className="font-medium text-center lg:text-left mb-3">
+                {userData?.email}
+              </h4>
+            )}
             {userData?.bio && (
               <div className="whitespace-pre-wrap">{userData?.bio}</div>
             )}

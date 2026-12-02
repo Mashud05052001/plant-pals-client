@@ -8,6 +8,7 @@ import {
   useEffect,
   useState,
 } from "react";
+import { usePathname } from "next/navigation";
 import { getCurrentUser } from "../services/auth.mutate.service";
 import { TChildrenProps, TJwtUser } from "../types";
 
@@ -28,9 +29,12 @@ const UserProvider = ({ children }: TChildrenProps) => {
     setUser(user);
     setIsLoading(false);
   };
+  // also re-check on every page change, so the navbar updates right after
+  // login/logout redirects (which keep this provider mounted)
+  const pathname = usePathname();
   useEffect(() => {
     handleUser();
-  }, [isLoading]);
+  }, [isLoading, pathname]);
 
   return (
     <UserContext.Provider value={{ isLoading, user, setUser, setIsLoading }}>

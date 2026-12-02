@@ -1,4 +1,4 @@
-import { useMutation } from "@tanstack/react-query";
+import { useActionMutation as useMutation } from "../utils/actionMutation";
 import { toast } from "sonner";
 import {
   createCategoryService,

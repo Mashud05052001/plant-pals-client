@@ -29,6 +29,8 @@ const RegisterPage = () => {
       name: data.name,
       email: data.email,
       password: data.password,
+      // the server action redirects here after setting the cookies
+      redirectTo: redirect,
     };
     handleRegister(registerUserData);
   };

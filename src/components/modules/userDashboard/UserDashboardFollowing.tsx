@@ -19,7 +19,6 @@ import { IoTrashSharp } from "react-icons/io5";
 
 const columns = [
   { name: "NAME", uid: "name" },
-  { name: "EMAIL", uid: "email" },
   { name: "IS VERIFIED", uid: "verified" },
   { name: "ACTIONS", uid: "actions" },
 ];

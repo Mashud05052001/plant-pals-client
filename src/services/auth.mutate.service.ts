@@ -2,6 +2,8 @@
 
 import { jwtDecode } from "jwt-decode";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { getSafeRedirect } from "../utils/safeRedirect";
 import { FieldValues } from "react-hook-form";
 import axiosInstance from "../lib/axiosInstance";
 import nexiosInstance from "../lib/nexiosInstance";
@@ -13,25 +15,33 @@ import {
 } from "../types";
 import catchServiceAsync from "../utils/servicesCatchAsync";
 
+/*
+  Login/register set the cookies and then redirect from the server action.
+  (Redirecting from the page afterwards raced with the automatic page refresh
+  Next.js does when cookies change, so users sometimes stayed on /login.)
+  `redirectTo` is an optional in-site path; it is sanitised again here.
+*/
 export const registerUserService = catchServiceAsync(
-  async (payload: FieldValues) => {
+  async ({ redirectTo, ...payload }: FieldValues) => {
     const res = await axiosInstance.post("/auth/register", payload);
     const data = res.data as TSuccess<TLoginRegisterUserSuccessData>;
     if (data?.success) {
       cookies().set("accessToken", data.data.accessToken);
       cookies().set("refreshToken", data.data.refreshToken);
+      redirect(getSafeRedirect(redirectTo));
     }
     return data;
   }
 );
 
 export const loginUserService = catchServiceAsync(
-  async (payload: FieldValues) => {
+  async ({ redirectTo, ...payload }: FieldValues) => {
     const res = await axiosInstance.post("/auth/login", payload);
     const data = res.data as TSuccess<TLoginRegisterUserSuccessData>;
     if (data?.success) {
       cookies().set("accessToken", data.data.accessToken);
       cookies().set("refreshToken", data.data.refreshToken);
+      redirect(getSafeRedirect(redirectTo));
     }
     return data;
   }

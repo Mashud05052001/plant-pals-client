@@ -25,7 +25,9 @@ const LoginPage = () => {
     error,
     isSuccess,
   } = useUserLogin();
-  const onSubmit: SubmitHandler<FieldValues> = (data) => handleLogin(data);
+  // the server action redirects to `redirectTo` after setting the cookies
+  const onSubmit: SubmitHandler<FieldValues> = (data) =>
+    handleLogin({ ...data, redirectTo: redirect });
 
   useEffect(() => {
     if (isSuccess) {

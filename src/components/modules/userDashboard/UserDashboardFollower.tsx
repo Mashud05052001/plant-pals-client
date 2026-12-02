@@ -15,7 +15,6 @@ import { useCallback } from "react";
 
 const columns = [
   { name: "NAME", uid: "name" },
-  { name: "EMAIL", uid: "email" },
   { name: "IS VERIFIED", uid: "verified" },
 ];
 

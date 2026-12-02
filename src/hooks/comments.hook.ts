@@ -1,4 +1,5 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useActionMutation as useMutation } from "../utils/actionMutation";
 import axiosInstance from "../lib/axiosInstance";
 import { TComment, TSuccess } from "../types";
 import {

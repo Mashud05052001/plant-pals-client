@@ -7,26 +7,17 @@ import PPButton from "../../UI/button/PPButton";
 import { sendEmailSchema } from "@/src/schemas/post.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useSendContactEmail } from "@/src/hooks/auth.mutate.hook";
-import { toast } from "sonner";
-import envConfig from "@/src/config/envConfig";
 
 const ContactForm = () => {
   const { mutate: handleSendEmail, isLoading } = useSendContactEmail();
 
   const onSubmit: SubmitHandler<FieldValues> = (data) => {
-    // Messages go to the site's contact inbox (NEXT_PUBLIC_CONTACT_US_EMAIL),
-    // so the visitor is no longer asked for a second email address.
-    const contactUsEmail = envConfig.contactUsEmail;
-    if (!contactUsEmail) {
-      toast.error("Contact form is not available right now. Please try later.");
-      console.error("NEXT_PUBLIC_CONTACT_US_EMAIL is not set in .env");
-      return;
-    }
+    // The server always delivers contact messages to its own inbox
+    // (CONTACT_US_EMAIL on the server), so no recipient is sent from here.
     handleSendEmail({
       userName: data.name,
       userEmail: data.email,
       message: data.message,
-      sendToEmail: contactUsEmail,
     });
   };
   return (
