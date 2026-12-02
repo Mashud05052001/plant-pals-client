@@ -28,18 +28,22 @@ const NewsFeedFilter = ({ allCategories }: { allCategories: TCategory[] }) => {
   }, [debounceKeyword, selectedCategory, router]);
   useEffect(() => {}, [selectedCategory, debounceKeyword]);
   return (
-    <div className="grid grid-cols-2 gap-3 sm:gap-4 gap-y-6 sm:gap-y-0 mx-4 md:mx-0">
+    <div className="leaf-card grid grid-cols-1 gap-3 p-3 sm:grid-cols-[1fr_220px]">
       <div>
         <Input
+          aria-label="Search posts"
           classNames={{
-            base: "max-w-full h-10",
+            base: "max-w-full h-12",
             mainWrapper: "h-full",
-            input: "text-small",
-            inputWrapper: "h-full font-normal text-default-500 rounded-lg",
+            input: "text-sm placeholder:text-gray-400",
+            inputWrapper:
+              "h-full rounded-xl border border-common-100 bg-common-50/60 font-normal shadow-none data-[hover=true]:bg-common-50 group-data-[focus=true]:bg-white dark:border-gray-800 dark:bg-gray-800/60 dark:group-data-[focus=true]:bg-gray-800",
           }}
-          placeholder="Search by name, description..."
+          placeholder="Search plants, tips, care guides…"
           size="lg"
-          startContent={<SearchIcon size={18} className="mr-2" />}
+          startContent={
+            <SearchIcon size={18} className="mr-1 text-common-600 dark:text-common-400" />
+          }
           type="search"
           onChange={(e) => setSearchKeyword(e.target.value)}
         />
@@ -47,10 +51,16 @@ const NewsFeedFilter = ({ allCategories }: { allCategories: TCategory[] }) => {
       <div>
         <Select
           isDisabled={allCategories.length === 0}
-          label="Category"
-          variant="faded"
-          size="sm"
-          className="w-full flex-grow "
+          aria-label="Filter by category"
+          placeholder="All categories"
+          variant="flat"
+          size="lg"
+          classNames={{
+            base: "w-full",
+            trigger:
+              "h-12 min-h-12 rounded-xl border border-common-100 bg-common-50/60 shadow-none data-[hover=true]:bg-common-50 dark:border-gray-800 dark:bg-gray-800/60",
+            value: "text-sm",
+          }}
           onChange={(e) => setSelectedCategory(e.target.value)}
         >
           {allCategories.map((category) => (

@@ -1,6 +1,7 @@
 "use client";
 import { Textarea } from "@nextui-org/input";
 import { Controller } from "react-hook-form";
+import { botanicalFieldClassNames, fieldErrorClass } from "./fieldStyles";
 
 type TProps = {
   name: string;
@@ -12,7 +13,7 @@ type TProps = {
 export default function PPTextarea({
   name,
   label,
-  variant = "underlined",
+  variant = "bordered",
   size = "md",
 }: TProps) {
   return (
@@ -30,10 +31,13 @@ export default function PPTextarea({
             size={size}
             label={label}
             variant={variant}
+            minRows={4}
+            isInvalid={!!error}
+            classNames={botanicalFieldClassNames}
           />
           {error && (
-            <div className="absolute left-1 bottom-[-1.4rem] text-red-500 whitespace-nowrap overflow-hidden text-sm font-medium text-ellipsis">
-              <small>{error.message}</small>
+            <div role="alert" className={fieldErrorClass}>
+              {error.message}
             </div>
           )}
         </div>

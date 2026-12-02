@@ -2,6 +2,103 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------- Base ---------- */
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  h1,
+  h2 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-common-200 text-common-900;
+  }
+
+  .dark ::selection {
+    @apply bg-common-700 text-common-50;
+  }
+}
+
+/* Soft botanical backdrop: mint glow top-left, fresh leaf glow top-right */
+.botanical-bg {
+  background-color: #f7faf6;
+  background-image:
+    radial-gradient(60rem 30rem at -10% -10%, rgba(143, 200, 157, 0.28), transparent 60%),
+    radial-gradient(50rem 28rem at 110% 0%, rgba(181, 228, 140, 0.22), transparent 60%);
+  background-attachment: fixed;
+}
+
+.dark .botanical-bg {
+  background-color: #0d1410;
+  background-image:
+    radial-gradient(60rem 30rem at -10% -10%, rgba(58, 142, 85, 0.18), transparent 60%),
+    radial-gradient(50rem 28rem at 110% 0%, rgba(23, 138, 103, 0.12), transparent 60%);
+}
+
+/* Slim green scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #8fc89d transparent;
+}
+.dark * {
+  scrollbar-color: #2b7344 transparent;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #bcdfc3;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #235c38;
+}
+
+/* ---------- Reusable pieces ---------- */
+@layer components {
+  /* White card with soft green shadow */
+  .leaf-card {
+    @apply rounded-2xl border border-common-100 bg-white shadow-leaf transition-shadow duration-300 dark:border-gray-800 dark:bg-gray-900;
+  }
+  .leaf-card-hover {
+    @apply hover:shadow-leaf-lg;
+  }
+
+  /* Small pill label above section titles */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-common-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-common-700 dark:bg-common-900/60 dark:text-common-300;
+  }
+
+  .section-title {
+    @apply font-display text-3xl font-semibold text-common-900 sm:text-4xl dark:text-common-50;
+  }
+
+  .section-subtitle {
+    @apply mt-3 text-base text-gray-600 sm:text-lg dark:text-gray-400;
+  }
+
+  /* Gradient text for highlighted words */
+  .text-gradient-leaf {
+    @apply bg-gradient-to-r from-common-600 via-common-500 to-blue-400 bg-clip-text text-transparent;
+  }
+
+  /* Thin divider with a centered leaf dot */
+  .leaf-divider {
+    @apply relative my-10 h-px w-full bg-gradient-to-r from-transparent via-common-200 to-transparent dark:via-common-800;
+  }
+}
+
+/* ---------- Rich text in posts (kept from original) ---------- */
 .article-content {
   all: revert;
 }
@@ -9,8 +106,21 @@
 .article-content * {
   all: revert;
 }
-html,
-body {
-  height: 100%;
-  margin: 0;
+
+.article-content a {
+  color: #2b7344;
+}
+.dark .article-content a {
+  color: #8fc89d;
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

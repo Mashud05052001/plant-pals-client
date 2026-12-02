@@ -1,5 +1,10 @@
 "use client";
 
+import StatusScreen, {
+  primaryActionClass,
+  secondaryActionClass,
+} from "@/src/components/shared/StatusScreen";
+import Link from "next/link";
 import { useEffect } from "react";
 
 export default function Error({
@@ -14,16 +19,20 @@ export default function Error({
   }, [error]);
 
   return (
-    <div>
-      <h2>Something went wrong!</h2>
-      <button
-        onClick={
-          // Attempt to recover by trying to re-render the segment
-          () => reset()
-        }
-      >
-        Try again
-      </button>
-    </div>
+    <StatusScreen
+      emoji="🥀"
+      title="Something went wrong"
+      message="This part of the garden didn't load. Try again, or head back to the news feed."
+      actions={
+        <>
+          <button type="button" onClick={() => reset()} className={primaryActionClass}>
+            Try again
+          </button>
+          <Link href="/" className={secondaryActionClass}>
+            Back to news feed
+          </Link>
+        </>
+      }
+    />
   );
 }

@@ -37,9 +37,9 @@ const ForgetPasswordModal = () => {
         isOpen={openModal}
         setIsOpen={setOpenModal}
         triggerElement={
-          <p className="text-zinc-700 hover:underline dark:text-zinc-300 cursor-pointer">
-            Forget Password?
-          </p>
+          <span className="cursor-pointer font-semibold text-common-700 underline-offset-4 hover:underline dark:text-common-300">
+            Forgot password?
+          </span>
         }
         title={modalTitle}
         backdrop="opaque"

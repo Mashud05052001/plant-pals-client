@@ -41,7 +41,7 @@ const ModalContainer = ({
   outsideClickToCloseModal = true,
   hideCloseButton = false,
   size = "md",
-  backdrop = "opaque",
+  backdrop = "blur",
   children,
 }: TProps) => {
   const handleOpen = () => setIsOpen(true);
@@ -56,12 +56,16 @@ const ModalContainer = ({
         onClick={handleOpen}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
-            handleOpen;
+            // was `handleOpen;` (never called), so keyboard users could not open modals
+            e.preventDefault();
+            handleOpen();
           }
         }}
         role="button"
         tabIndex={0}
-        aria-pressed={isOpen}
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
+        className="rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-common-400"
       >
         {openModalDiv}
       </div>
@@ -75,10 +79,12 @@ const ModalContainer = ({
         className="z-50"
         scrollBehavior="inside"
       >
-        <ModalContent className="py-3 px-2 dark:bg-gray-800 ">
+        <ModalContent className="rounded-3xl border border-common-100 px-2 py-3 dark:border-gray-800 dark:bg-gray-900">
           {() => (
             <>
-              <ModalHeader className="flex flex-col gap-1">{title}</ModalHeader>
+              <ModalHeader className="flex flex-col gap-1 font-display text-2xl font-semibold text-common-900 dark:text-common-50">
+                {title}
+              </ModalHeader>
               <ModalBody>{children}</ModalBody>
             </>
           )}

@@ -7,6 +7,7 @@ import {
   FieldValues,
 } from "react-hook-form";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { botanicalFieldClassNames, fieldErrorClass } from "./fieldStyles";
 
 type TProps = {
   name: string;
@@ -21,62 +22,61 @@ export default function PPInput({
   name,
   label,
   type,
-  variant = "underlined",
+  variant = "bordered",
   size = "md",
   className,
 }: TProps) {
   const [isVisible, setIsVisible] = useState(false);
 
-  const generateInput = (field: ControllerRenderProps<FieldValues, string>) => {
+  const generateInput = (
+    field: ControllerRenderProps<FieldValues, string>,
+    hasError: boolean
+  ) => {
     const { value, ...restField } = field;
     const inputValue = value || "";
+    const common = {
+      value: inputValue,
+      ...restField,
+      size,
+      label,
+      variant,
+      isInvalid: hasError,
+      className: className || "",
+      classNames: botanicalFieldClassNames,
+    };
     if (type === "password") {
       return (
         <Input
-          value={inputValue}
-          {...restField}
-          size={size}
-          label={label}
-          variant={variant}
+          {...common}
           type={isVisible ? "text" : "password"}
-          className={`${className}`}
           endContent={
             <button
-              className="focus:outline-none"
+              className="rounded-md p-1 text-gray-400 transition-colors hover:text-common-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-common-400"
               type="button"
               onClick={() => setIsVisible(!isVisible)}
-              aria-label="toggle password visibility"
+              aria-label={isVisible ? "Hide password" : "Show password"}
             >
               {isVisible ? (
-                <FaEyeSlash className="text-2xl text-default-400 pointer-events-none" />
+                <FaEyeSlash className="pointer-events-none text-lg" />
               ) : (
-                <FaEye className="text-2xl text-default-400 pointer-events-none" />
+                <FaEye className="pointer-events-none text-lg" />
               )}
             </button>
           }
         />
       );
     }
-    return (
-      <Input
-        value={inputValue}
-        {...restField}
-        size={size}
-        label={label}
-        variant={variant}
-        type={type}
-      />
-    );
+    return <Input {...common} type={type} />;
   };
   return (
     <Controller
       name={name}
       render={({ field, fieldState: { error } }) => (
         <div className="relative">
-          {generateInput(field)}
+          {generateInput(field, !!error)}
           {error && (
-            <div className="absolute left-1 bottom-[-1.4rem] text-red-500 whitespace-nowrap overflow-hidden text-sm font-medium text-ellipsis">
-              <small>{error.message}</small>
+            <div role="alert" className={fieldErrorClass}>
+              {error.message}
             </div>
           )}
         </div>

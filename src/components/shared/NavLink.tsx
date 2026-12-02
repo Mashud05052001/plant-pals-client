@@ -16,11 +16,12 @@ const NavLink = ({ children, href, className, onClick }: TProps) => {
 
   return (
     <Link
-      className={`font-semibold ${
+      aria-current={isActive ? "page" : undefined}
+      className={`font-medium transition-colors duration-200 ${
         isActive
-          ? "active text-common-600 dark:text-common-500"
-          : "text-black dark:text-white"
-      } ${className}`}
+          ? "active text-common-700 dark:text-common-300"
+          : "text-gray-600 hover:text-common-700 dark:text-gray-300 dark:hover:text-common-300"
+      } ${className || ""}`}
       href={href}
       onClick={onClick}
     >

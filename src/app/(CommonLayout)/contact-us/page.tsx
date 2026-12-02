@@ -1,69 +1,56 @@
-import ErrorBoundary from "@/src/components/error/ErrorBoundary";
 import ContactForm from "@/src/components/modules/contact/ContactForm";
-import MyMapComponent from "@/src/components/modules/contact/ContactMap";
 import { contactUsArray } from "@/src/constant/contact.constant";
+import { LuMessageCircle } from "react-icons/lu";
 
 export default function Page() {
   return (
-    <div>
-      <div className="py-5 px-4 lg:py-8 flex items-center">
-        <div className="flex flex-col justify-center w-full">
-          {/* Contact Us Infos */}
-          <div className="h-full w-full lg:w-7/12 mx-auto mb-10">
-            <div className="mx-auto relative mb-3 lg:mb-0">
-              <div className="mb-6 text-3xl font-semibold">
-                <h1 className="text-center text-common-600 dark:text-common-500">
-                  Contact Us
-                </h1>
-              </div>
-              <div className="lg:space-x-2 grid gap-3 sm:grid-cols-2 md:grid-cols-3 font-semibold">
-                {contactUsArray &&
-                  contactUsArray?.map((item) => (
-                    <div
-                      key={item.id}
-                      className="space-y-2 hover:scale-105 duration-150 border-[0.1px] border-b-2 border-r-2 p-5 rounded-lg border-gray-200 shadow dark:border-gray-700 dark:bg-gray-800 dark:text-white"
-                    >
-                      <div className="flex items-center space-x-3 justify-center">
-                        <item.icon />
-                        <h2 className="">{item.title}</h2>
-                      </div>
-                      <p className="text-sm text-center dark:text-gray-200">
-                        {item.value}
-                      </p>
-                    </div>
-                  ))}
-              </div>
-            </div>
-          </div>
-          {/* Contact Us Email */}
-          <div className="flex justify-center w-full lg:w-7/12 mx-auto ">
-            <div className="w-full mt-5 lg:mt-0">
-              <div className="text-center space-y-1 mb-2">
-                <h2 className="text-xl font-semibold text-common-600 dark:text-common-500">
-                  Facing any issue?
+    <div className="grid gap-10 py-4 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:py-8">
+      {/* Intro + contact details */}
+      <section>
+        <span className="eyebrow">
+          <LuMessageCircle className="size-3.5" /> Get in touch
+        </span>
+        <h1 className="section-title mt-4 sm:text-5xl">
+          We&apos;d love to{" "}
+          <span className="text-gradient-leaf whitespace-nowrap italic">hear from you</span>
+        </h1>
+        <p className="section-subtitle max-w-lg">
+          Questions, feedback or a plant emergency? Send us a message and our team will
+          get back to you as soon as possible.
+        </p>
+
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+          {contactUsArray?.map((item) => (
+            <li key={item.id} className="leaf-card leaf-card-hover flex items-center gap-4 p-5">
+              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-common-100 text-xl text-common-700 dark:bg-common-900/60 dark:text-common-300">
+                <item.icon />
+              </span>
+              <div className="min-w-0">
+                <h2 className="font-sans text-sm font-semibold tracking-normal text-common-900 dark:text-common-100">
+                  {item.title}
                 </h2>
-                <p className="pb-2 text-sm dark:text-white">
-                  Feel free to contact us
+                <p className="mt-0.5 break-words text-sm text-gray-600 dark:text-gray-400">
+                  {item.value}
                 </p>
               </div>
-              <div className="select-none border-[0.1px] border-b-2 border-r-2 p-5 rounded-lg border-gray-200 shadow-md relative dark:border-gray-700 dark:bg-gray-800 dark:text-white">
-                <ContactForm />
-              </div>
-            </div>
-          </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Form */}
+      <section className="leaf-card relative overflow-hidden p-6 sm:p-10">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-common-100/70 blur-2xl dark:bg-common-900/40" />
+        <h2 className="relative font-display text-2xl font-semibold text-common-900 sm:text-3xl dark:text-common-50">
+          Facing any issue?
+        </h2>
+        <p className="relative mt-2 text-sm text-gray-500 dark:text-gray-400">
+          Fill in the form and we&apos;ll reply to your email.
+        </p>
+        <div className="relative mt-8">
+          <ContactForm />
         </div>
-      </div>
+      </section>
     </div>
   );
-}
-
-{
-  /* <ErrorBoundary fallback={<p>Maps error</p>}>
-    <div className="w-full  mx-auto mb-20 mt-8 p-4">
-      <div className="mb-6 text-3xl font-semibold">
-        <h1 className="text-center text-common-600">Location In Maps</h1>
-      </div>
-      <MyMapComponent />
-    </div>
-  </ErrorBoundary> */
 }

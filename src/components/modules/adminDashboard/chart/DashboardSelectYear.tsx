@@ -31,7 +31,7 @@ const DashboardSelectYear = ({ year }: { year: number }) => {
         variant="bordered"
         placeholder="Select a year"
         value={selectedYear.toString()}
-        className="max-w-60 text-black"
+        className="max-w-60"
         onChange={(e) => {
           setSelectedYear(Number(e.target.value));
         }}

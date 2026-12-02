@@ -28,7 +28,8 @@ const DashboardPaymentChart = ({
 
           <Bar
             dataKey="countPayments"
-            fill="#2196f3"
+            fill="#2B7344"
+            radius={[6, 6, 0, 0]}
             name="Count of payment"
             cursor={"pointer"}
           />
@@ -36,7 +37,8 @@ const DashboardPaymentChart = ({
           {/* Bar for Total Collection */}
           <Bar
             dataKey="totalPaymentsCollection"
-            fill="#ff5722"
+            fill="#99D98C"
+            radius={[6, 6, 0, 0]}
             name="Total Collection"
             cursor={"pointer"}
           />

@@ -1,73 +1,91 @@
 "use server";
-import DashboardLink from "@/src/components/shared/DashboardLink";
 import { getMyPosts } from "@/src/services/user.fetch.service";
 import { TPost } from "@/src/types";
-import {
-  FaClipboardList,
-  FaUsers,
-  FaUserFriends,
-  FaThumbsUp,
-} from "react-icons/fa";
+import Link from "next/link";
+import { IconType } from "react-icons";
+import { FaClipboardList, FaThumbsUp, FaUserFriends, FaUsers } from "react-icons/fa";
+
+type TStat = {
+  label: string;
+  value: number;
+  icon: IconType;
+  href?: string;
+  tone: string; // icon chip colours
+};
+
+const StatCard = ({ label, value, icon: Icon, href, tone }: TStat) => {
+  const body = (
+    <>
+      <span className={`grid size-12 place-items-center rounded-2xl text-xl ${tone}`}>
+        <Icon />
+      </span>
+      <p className="mt-5 text-sm font-medium text-gray-500 dark:text-gray-400">{label}</p>
+      <p className="mt-1 font-display text-4xl font-semibold text-common-900 dark:text-common-50">
+        {value}
+      </p>
+    </>
+  );
+  const cls = "leaf-card leaf-card-hover block p-6 transition-transform duration-300 hover:-translate-y-1";
+  return href ? (
+    <Link href={href} className={cls}>
+      {body}
+    </Link>
+  ) : (
+    <div className={cls}>{body}</div>
+  );
+};
 
 const Page = async () => {
   const userData = await getMyPosts();
 
   let totalUpvotes = 0;
-
-  if (
-    userData !== undefined &&
-    Array.isArray(userData?.myPosts) &&
-    userData?.myPosts?.length !== 0
-  ) {
+  if (Array.isArray(userData?.myPosts) && userData?.myPosts?.length !== 0) {
     userData?.myPosts?.forEach((post) => {
       totalUpvotes += (post as TPost)?.upvote || 0;
     });
   }
 
-  return (
-    <div className="p-6">
-      <h1 className="text-3xl font-bold mb-10 text-center">
-        Performance Snapshot
-      </h1>
+  const stats: TStat[] = [
+    {
+      label: "Posts shared",
+      value: userData?.myPosts?.length || 0,
+      icon: FaClipboardList,
+      href: "/user/dashboard/posts",
+      tone: "bg-common-100 text-common-700 dark:bg-common-900/60 dark:text-common-300",
+    },
+    {
+      label: "Following",
+      value: userData?.following?.length || 0,
+      icon: FaUserFriends,
+      href: "/user/dashboard/followings",
+      tone: "bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300",
+    },
+    {
+      label: "Followers",
+      value: userData?.followers?.length || 0,
+      icon: FaUsers,
+      href: "/user/dashboard/followers",
+      tone: "bg-leaf-300/40 text-common-800 dark:bg-leaf-500/20 dark:text-leaf-300",
+    },
+    {
+      label: "Total upvotes",
+      value: totalUpvotes,
+      icon: FaThumbsUp,
+      tone: "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300",
+    },
+  ];
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <DashboardLink
-          href="/user/dashboard/posts"
-          className="bg-common-500 shadow-md rounded-lg p-6 flex flex-col items-center transition-transform transform hover:scale-105 hover:shadow-lg"
-        >
-          <FaClipboardList className="text-white text-4xl mb-3" />
-          <h2 className="text-lg font-semibold text-white">Posts</h2>
-          <p className="text-2xl text-white">
-            {userData?.myPosts?.length || 0}
-          </p>
-        </DashboardLink>
-        <DashboardLink
-          href="/user/dashboard/followings"
-          className="bg-blue-500 shadow-md rounded-lg p-6 flex flex-col items-center transition-transform transform hover:scale-105 hover:shadow-lg"
-        >
-          <FaUserFriends className="text-white text-4xl mb-3" />
-          <h2 className="text-lg font-semibold text-white">Following</h2>
-          <p className="text-2xl text-white">
-            {userData?.following?.length || 0}
-          </p>
-        </DashboardLink>
-        <DashboardLink
-          href="/user/dashboard/followers"
-          className="bg-yellow-500 shadow-md rounded-lg p-6 flex flex-col items-center transition-transform transform hover:scale-105 hover:shadow-lg"
-        >
-          <FaUsers className="text-white text-4xl mb-3" />
-          <h2 className="text-lg font-semibold text-white">Followers</h2>
-          <p className="text-2xl text-white">
-            {userData?.followers?.length || 0}
-          </p>
-        </DashboardLink>
-        <div className="bg-red-500 shadow-md rounded-lg p-6 flex flex-col items-center transition-transform transform hover:scale-105 hover:shadow-lg">
-          <FaThumbsUp className="text-white text-4xl mb-2" />
-          <h2 className="text-lg font-semibold text-white">Total Upvotes</h2>
-          <p className="text-2xl text-white">{totalUpvotes}</p>
-        </div>
+  return (
+    <section aria-labelledby="snapshot-title">
+      <h2 id="snapshot-title" className="mb-6 text-2xl font-semibold text-common-900 dark:text-common-50">
+        Performance snapshot
+      </h2>
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {stats.map((stat) => (
+          <StatCard key={stat.label} {...stat} />
+        ))}
       </div>
-    </div>
+    </section>
   );
 };
 

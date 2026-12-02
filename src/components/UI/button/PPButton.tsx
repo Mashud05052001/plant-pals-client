@@ -23,7 +23,7 @@ export default function PPButton({
   buttonType = "submit",
   variant = "solid",
   size = "md",
-  radius = "sm",
+  radius = "full",
   isLoading = false,
   isDisabled = false,
   fullWidth = false,
@@ -43,8 +43,7 @@ export default function PPButton({
       fullWidth={fullWidth}
       spinnerPlacement={spinnerPlacement}
       spinner={<ButtonLoadingIcon />}
-      // className={`px-10 text-base ${className}`}
-      className={`px-10 text-base dark:bg-gray-700 dark:text-white ${className}`}
+      className={`px-10 text-base font-semibold shadow-md shadow-common-600/20 transition-transform active:scale-[0.98] ${className || ""}`}
       onClick={onClick}
     >
       {buttonText}

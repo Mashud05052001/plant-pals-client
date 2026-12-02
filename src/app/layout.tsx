@@ -1,4 +1,4 @@
-import { fontSans } from "@/src/config/fonts";
+import { fontDisplay, fontSans } from "@/src/config/fonts";
 import { siteConfig } from "@/src/config/site";
 import "@/src/styles/globals.css";
 import { Metadata, Viewport } from "next";
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "white" },
-    { media: "(prefers-color-scheme: dark)", color: "black" },
+    { media: "(prefers-color-scheme: light)", color: "#F7FAF6" },
+    { media: "(prefers-color-scheme: dark)", color: "#0D1410" },
   ],
 };
 
@@ -31,7 +31,7 @@ export default function RootLayout({
     <html suppressHydrationWarning lang="en">
       <head />
       <body
-        className={`min-h-screen bg-background  font-sans antialiased ${fontSans.variable} dark:bg-gray-950`}
+        className={`botanical-bg min-h-screen bg-background font-sans text-foreground antialiased ${fontSans.variable} ${fontDisplay.variable}`}
       >
         <Providers themeProps={{ attribute: "class", defaultTheme: "light" }}>
           {children}

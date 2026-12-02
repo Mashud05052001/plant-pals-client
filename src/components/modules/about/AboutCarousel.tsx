@@ -12,60 +12,74 @@ const AboutCarousel = () => {
         setCurrentSlider(
           currentSlider === aboutCarouselData.length - 1 ? 0 : currentSlider + 1
         ),
-      5000
+      6000
     );
     return () => clearInterval(intervalId);
   }, [currentSlider]);
-  return (
-    <div className="my-20  w-[100%]  lg:w-full mx-auto">
-      <div className="flex flex-row-reverse justify-between">
-        <div className=" w-full transform overflow-hidden rounded-lg before:bg-black/50 h-96 md:h-[540px] lg:gap-10">
-          {aboutCarouselData.map((slide, index) => {
-            const { img, title, des } = slide;
-            return (
-              <div
-                className={`${
-                  index === currentSlider
-                    ? "visible opacity-100"
-                    : "invisible opacity-0"
-                } absolute inset-0 duration-500 ease-linear`}
-                key={`index_${index}`}
-              >
-                <Image
-                  src={img}
-                  height={1200}
-                  width={1200}
-                  alt={title}
-                  className={`h-full w-full object-cover duration-500 ease-linear ${
-                    index === currentSlider ? "scale-100" : "scale-105"
-                  }`}
-                />
 
-                <div className="absolute inset-0 flex flex-col bg-black/40 p-5 md:p-10 text-center text-white drop-shadow-lg">
-                  <div className="my-auto rounded-md bg-black p-3 bg-opacity-60">
-                    <div className="mb-3 overflow-hidden font-bold text-3xl">
-                      <h1
-                        className={`${
-                          index === currentSlider ? "" : "translate-y-12"
-                        } duration-500 ease-linear text-common-500`}
-                      >
-                        {title}
-                      </h1>
-                    </div>
-                    <div className="overflow-hidden text-sm md:text-base lg:text-lg">
-                      <p
-                        className={`${
-                          index === currentSlider ? "" : "-translate-y-12"
-                        } duration-500 ease-linear`}
-                      >
-                        {des}
-                      </p>
-                    </div>
-                  </div>
+  return (
+    <div className="mx-auto w-full">
+      <div className="relative h-[26rem] w-full overflow-hidden rounded-4xl shadow-leaf-lg md:h-[32rem]">
+        {aboutCarouselData.map((slide, index) => {
+          const { img, title, des } = slide;
+          const isActive = index === currentSlider;
+          return (
+            <div
+              className={`${
+                isActive ? "visible opacity-100" : "invisible opacity-0"
+              } absolute inset-0 duration-700 ease-out`}
+              key={`index_${index}`}
+              aria-hidden={!isActive}
+            >
+              <Image
+                src={img}
+                fill
+                sizes="(max-width: 1280px) 100vw, 1280px"
+                alt={title}
+                className={`object-cover duration-[1200ms] ease-out ${
+                  isActive ? "scale-100" : "scale-105"
+                }`}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-common-950/90 via-common-900/50 to-transparent" />
+
+              <div className="absolute inset-x-0 bottom-0 p-6 pb-14 sm:p-10 sm:pb-16 lg:p-14 lg:pb-16">
+                <div className="max-w-3xl overflow-hidden">
+                  <h2
+                    className={`${
+                      isActive ? "translate-y-0" : "translate-y-12"
+                    } text-3xl font-semibold text-white duration-700 ease-out sm:text-4xl`}
+                  >
+                    {title}
+                  </h2>
+                </div>
+                <div className="mt-3 max-w-3xl overflow-hidden">
+                  <p
+                    className={`${
+                      isActive ? "translate-y-0" : "-translate-y-12"
+                    } text-sm leading-relaxed text-common-50/90 duration-700 ease-out md:text-base`}
+                  >
+                    {des}
+                  </p>
                 </div>
               </div>
-            );
-          })}
+            </div>
+          );
+        })}
+
+        {/* slide dots */}
+        <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 gap-2 sm:left-10 sm:translate-x-0 lg:left-14">
+          {aboutCarouselData.map((slide, index) => (
+            <button
+              key={slide.title}
+              type="button"
+              onClick={() => setCurrentSlider(index)}
+              aria-label={`Show slide: ${slide.title}`}
+              aria-current={index === currentSlider}
+              className={`h-2 rounded-full transition-all duration-300 ${
+                index === currentSlider ? "w-8 bg-leaf-300" : "w-2 bg-white/60 hover:bg-white"
+              }`}
+            />
+          ))}
         </div>
       </div>
     </div>

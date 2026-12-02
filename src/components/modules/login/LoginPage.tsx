@@ -11,7 +11,6 @@ import { useEffect } from "react";
 import { FieldValues, SubmitHandler } from "react-hook-form";
 import ForgetPasswordModal from "../../modal/forgetPasswordModal/ForgetPasswordModal";
 import PPButton from "../../UI/button/PPButton";
-import CenterContainer from "../../UI/container/CenterContainer";
 import PPForm from "../../UI/form/PPForm";
 import PPInput from "../../UI/form/PPInput";
 import { FaHome } from "react-icons/fa";
@@ -40,66 +39,69 @@ const LoginPage = () => {
   }, [isSuccess, redirect, isLoginLoading]);
 
   return (
-    <div>
-      <CenterContainer className="mx-auto w-96 sm:w-8/12 md:w-1/2 lg:w-5/12 rounded-lg border bg-white dark:bg-gray-800 p-7 shadow-lg sm:p-10 border-common-300 dark:border-common-700">
-        <div className="relative">
+    <div className="animate-fade-up">
+      <Link
+        href="/"
+        className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-gray-500 transition-colors hover:text-common-700 dark:text-gray-400 dark:hover:text-common-300"
+      >
+        <FaHome className="size-4" />
+        Back to home
+      </Link>
+
+      <div className="leaf-card p-7 sm:p-9">
+        <span className="eyebrow">🌱 Welcome back</span>
+        <h1 className="mt-4 text-3xl font-semibold text-common-900 sm:text-4xl dark:text-common-50">
+          Log in to Plant Pals
+        </h1>
+        <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          Your garden friends missed you.
+        </p>
+
+        <div className="mt-8">
           <PPForm
             onSubmit={onSubmit}
             resolver={zodResolver(loginValidationSchema)}
           >
-            <div className="space-y-6">
-              <div className="flex justify-between items-center">
-                <h1 className="text-3xl font-semibold tracking-tight text-common-700 dark:text-common-300">
-                  Login
-                </h1>
-                {/* Back to Home Button */}
-                <Link
-                  href="/"
-                  className="font-semibold flex text-green-700 hover:text-green-600 duration-100"
-                >
-                  <FaHome className="size-6 mr-1" />
-                  <p className="pt-0.5">Back to Home</p>
-                </Link>
-              </div>
+            <div className="space-y-7">
               <PPInput name="email" label="Email" type="email" />
               <PPInput name="password" label="Password" type="password" />
 
-              {/* Error Message & Forget Password */}
-              <div className="flex justify-between text-xs pt-3">
+              <div className="flex min-h-5 items-center justify-between gap-3 pt-1 text-xs">
                 {error ? (
-                  <p className="text-red-600 font-medium ml-1">
+                  <p role="alert" className="font-medium text-danger">
                     {error?.message}
                   </p>
                 ) : (
-                  <p className="opacity-0 select-none">No error</p>
+                  <span />
                 )}
+                <ForgetPasswordModal />
               </div>
 
               <PPButton
-                buttonText="Login"
+                buttonText="Log in"
                 buttonType="submit"
                 isLoading={isLoginLoading}
+                fullWidth
+                size="lg"
               />
             </div>
           </PPForm>
-          <p className="text-center text-sm text-zinc-700 dark:text-zinc-300 mt-6">
-            Don&apos;t have an account?
-            <Link
-              href={
-                redirect === "/"
-                  ? "/register"
-                  : `/register?redirect=${redirect}`
-              }
-              className="font-semibold underline ml-1"
-            >
-              Register
-            </Link>
-          </p>
-          <div className="absolute right-0 bottom-20">
-            <ForgetPasswordModal />
-          </div>
         </div>
-      </CenterContainer>
+
+        <p className="mt-8 text-center text-sm text-gray-600 dark:text-gray-400">
+          New to Plant Pals?
+          <Link
+            href={
+              redirect === "/"
+                ? "/register"
+                : `/register?redirect=${redirect}`
+            }
+            className="ml-1 font-semibold text-common-700 underline-offset-4 hover:underline dark:text-common-300"
+          >
+            Create an account
+          </Link>
+        </p>
+      </div>
     </div>
   );
 };

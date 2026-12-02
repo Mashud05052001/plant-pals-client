@@ -78,7 +78,7 @@ export default function InfiniteNewsFeed({
         {allStaticPosts?.map((post, idx) => (
           <div key={`${post?._id}-${idx}`}>
             <div key={post?._id}>
-              <div className="relative shadow-md rounded-lg p-4 mb-6 mx-auto bg-white dark:bg-gray-800 dark:shadow-lg">
+              <div className="leaf-card leaf-card-hover relative mx-auto mb-6 p-4 sm:p-6">
                 {/* User Info */}
                 <NewsFeedHeader
                   post={post}
@@ -106,8 +106,8 @@ export default function InfiniteNewsFeed({
           <Spinner color="success" />
         </div>
       ) : (
-        <p className="text-center pt-8 mb-8 dark:text-white">
-          All posts loaded successfully
+        <p className="mb-8 pt-8 text-center text-sm font-medium text-common-700 dark:text-common-300">
+          🌿 You&apos;re all caught up
         </p>
       )}
     </div>
@@ -170,7 +170,7 @@ export default function InfiniteNewsFeed({ posts, loginUserData }: TProps) {
         {allStaticPosts?.map((post, idx) => (
           <div key={`${post?._id}-${idx}`}>
             <div key={post?._id}>
-              <div className="bg-white  relative shadow-md rounded-lg p-4 mb-6 mx-auto">
+              <div className="leaf-card leaf-card-hover relative mx-auto mb-6 p-4 sm:p-6">
 
                 <NewsFeedHeader
                   post={post}
@@ -198,7 +198,9 @@ export default function InfiniteNewsFeed({ posts, loginUserData }: TProps) {
           <Spinner color="success" />
         </div>
       ) : (
-        <p className="text-center pt-8 mb-8">All posts loaded successfully</p>
+        <p className="mb-8 pt-8 text-center text-sm font-medium text-common-700 dark:text-common-300">
+          🌿 You&apos;re all caught up
+        </p>
       )}
     </div>
   );

@@ -46,7 +46,7 @@ export default function MyFavourites({ postIds }: TProps) {
         <div className="grid mt-2 grid-cols-1 md:grid-cols-2 gap-6">
           {posts.data.data.map((post) => (
             <div key={post?._id}>
-              <div className="bg-white shadow-md rounded-lg dark:bg-gray-800 p-4 mb-6 max-w-xl mx-auto relative">
+              <div className="leaf-card leaf-card-hover relative mx-auto mb-6 max-w-xl p-4 sm:p-6">
                 {/* User Info */}
                 <ProfilePostHeader
                   post={post}

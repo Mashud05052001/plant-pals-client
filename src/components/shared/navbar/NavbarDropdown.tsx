@@ -1,4 +1,5 @@
 "use client";
+import envConfig from "@/src/config/envConfig";
 import { useUserProvider } from "@/src/context/user.provider";
 import { logoutUser } from "@/src/services/auth.mutate.service";
 import { protectedRoutes } from "@/src/utils/protectedRoutes";
@@ -6,12 +7,12 @@ import {
   Dropdown,
   DropdownItem,
   DropdownMenu,
+  DropdownSection,
   DropdownTrigger,
 } from "@nextui-org/dropdown";
 import { Avatar } from "@nextui-org/react";
-import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import envConfig from "@/src/config/envConfig";
+import { LuLayoutDashboard, LuLogOut, LuUserCircle2 } from "react-icons/lu";
 
 const NavbarDropdown = ({ profilePic }: { profilePic: string | undefined }) => {
   const { user, setIsLoading } = useUserProvider();
@@ -28,44 +29,69 @@ const NavbarDropdown = ({ profilePic }: { profilePic: string | undefined }) => {
   };
 
   return (
-    <div className="flex items-center gap-4">
-      <Dropdown placement="bottom-end">
-        <DropdownTrigger>
-          <Avatar
-            isBordered
-            as="button"
-            className="transition-transform"
-            // src={profilePic || user?.profilePicture || envConfig?.noProfilePic}
-            src={profilePic || envConfig?.noProfilePic}
-          />
-        </DropdownTrigger>
-        <DropdownMenu aria-label="Profile Actions" variant="flat">
-          <DropdownItem key="profile-info" className="h-14 gap-2">
-            <p className="font-semibold">Signed in as</p>
-            <p className="font-semibold">{user?.email}</p>
+    <Dropdown
+      placement="bottom-end"
+      classNames={{ content: "min-w-[240px] rounded-2xl p-1.5" }}
+    >
+      <DropdownTrigger>
+        <Avatar
+          isBordered
+          as="button"
+          color="success"
+          size="sm"
+          className="transition-transform hover:scale-105"
+          src={profilePic || envConfig?.noProfilePic}
+          aria-label="Open account menu"
+        />
+      </DropdownTrigger>
+      <DropdownMenu aria-label="Profile Actions" variant="flat" color="success">
+        <DropdownSection showDivider>
+          <DropdownItem
+            key="profile-info"
+            isReadOnly
+            className="h-14 cursor-default gap-2 opacity-100"
+            textValue={`Signed in as ${user?.email}`}
+          >
+            <p className="text-xs text-gray-500 dark:text-gray-400">Signed in as</p>
+            <p className="truncate font-semibold text-common-800 dark:text-common-200">
+              {user?.name || user?.email}
+            </p>
+            {user?.name && (
+              <p className="truncate text-xs text-gray-500 dark:text-gray-400">
+                {user?.email}
+              </p>
+            )}
           </DropdownItem>
-          <DropdownItem key="my-profile" className="p-0">
-            <Link href={"/profile"} className="">
-              <button className="w-full flex justify-start p-2">
-                My Profile
-              </button>
-            </Link>
+        </DropdownSection>
+        <DropdownSection showDivider>
+          <DropdownItem
+            key="my-profile"
+            href="/profile"
+            startContent={<LuUserCircle2 className="size-4" />}
+          >
+            My Profile
           </DropdownItem>
-          <DropdownItem key="dashboard" className="p-0">
-            <Link href={dashboardLink} className="">
-              <button className="w-full flex justify-start p-2">
-                Dashboard
-              </button>
-            </Link>
+          <DropdownItem
+            key="dashboard"
+            href={dashboardLink}
+            startContent={<LuLayoutDashboard className="size-4" />}
+          >
+            Dashboard
           </DropdownItem>
-          <DropdownItem key="logout" color="danger" className="p-0">
-            <button className=" w-full p-2" onClick={handleLogout}>
-              <p className="flex">Log Out</p>
-            </button>
+        </DropdownSection>
+        <DropdownSection>
+          <DropdownItem
+            key="logout"
+            color="danger"
+            className="text-danger"
+            startContent={<LuLogOut className="size-4" />}
+            onPress={handleLogout}
+          >
+            Log Out
           </DropdownItem>
-        </DropdownMenu>
-      </Dropdown>
-    </div>
+        </DropdownSection>
+      </DropdownMenu>
+    </Dropdown>
   );
 };
 

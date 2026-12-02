@@ -28,17 +28,19 @@ const DashboardPostUserChart = ({
           <Legend />
           <Bar
             dataKey="newUsers"
-            fill="#00b800"
+            fill="#3A8E55"
+            radius={[6, 6, 0, 0]}
             name="New Users"
             cursor={"pointer"}
-            activeBar={<Rectangle stroke="#008000" />}
+            activeBar={<Rectangle stroke="#1E4A2F" />}
           />
           <Bar
             dataKey="newPosts"
-            fill="#607d8b"
+            fill="#34B98B"
+            radius={[6, 6, 0, 0]}
             name="New Posts"
             cursor={"pointer"}
-            activeBar={<Rectangle stroke="#1E90FF" />}
+            activeBar={<Rectangle stroke="#126F53" />}
           />
         </BarChart>
       </ResponsiveContainer>
