@@ -180,8 +180,8 @@ const SinglePostComments = ({ postId }: TProps) => {
                       {moment(comment?.createdAt).format("DD-MM-YYYY LT")}
                     </p>
                   </div>
-                  {user?.email &&
-                    user.email === (comment?.user as TUser)?.email && (
+                  {user?._id &&
+                    user._id === (comment?.user as TUser)?._id && (
                       <div className="flex space-x-4">
                         {editingCommentId === comment?._id ? (
                           <>

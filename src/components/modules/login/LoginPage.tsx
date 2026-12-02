@@ -1,7 +1,8 @@
 "use client";
 import { useUserProvider } from "@/src/context/user.provider";
 import { useUserLogin } from "@/src/hooks/auth.mutate.hook";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { getSafeRedirect } from "@/src/utils/safeRedirect";
 
 import { loginValidationSchema } from "@/src/schemas/auth.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -16,9 +17,8 @@ import PPInput from "../../UI/form/PPInput";
 import { FaHome } from "react-icons/fa";
 
 const LoginPage = () => {
-  const router = useRouter();
   const searchParams = useSearchParams();
-  const redirect = searchParams.get("redirect") || "/";
+  const redirect = getSafeRedirect(searchParams.get("redirect"));
   const { setIsLoading: setUserLoading } = useUserProvider();
   const {
     mutate: handleLogin,
@@ -31,10 +31,13 @@ const LoginPage = () => {
   useEffect(() => {
     if (isSuccess) {
       setUserLoading(true);
-      router.push(redirect);
-      window.location.reload();
+      // One full page load of the target page. (Before, router.push was
+      // immediately followed by window.location.reload(), which reloaded
+      // /login instead, so the user never reached the page they wanted.)
+      // A full load also makes the navbar and middleware see the new login.
+      window.location.replace(redirect);
     }
-  }, [isSuccess, redirect, router, isLoginLoading]);
+  }, [isSuccess, redirect, isLoginLoading]);
 
   return (
     <div>

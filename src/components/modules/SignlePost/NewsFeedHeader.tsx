@@ -25,7 +25,7 @@ import { MdEdit } from "react-icons/md";
 import LoginConfirmationModal from "../../modal/singleModal/LoginConfirmationModal";
 import PartialComponentGlassLoading from "../../shared/loading/PartialCompoentLoading";
 import PremiumLogo from "../../shared/PremiumLogo";
-import DOMPurify from "dompurify";
+import SafeHtml from "../../UI/SafeHtml";
 
 type TProps = {
   post: TPost;
@@ -50,10 +50,14 @@ export default function NewsFeedHeader({
   const isPostUserFollowing =
     currentLoginUserEmail &&
     loginUserData?.following.includes(createdUserData._id);
-  const userProfileLink =
-    currentLoginUserEmail === createdUserData?.email
-      ? `/profile`
-      : `/users/${createdUserData?._id}`;
+  // compare by id: the public posts API no longer includes author emails
+  const isOwnPost =
+    !!currentLoginUserEmail &&
+    !!loginUserData?._id &&
+    loginUserData._id === createdUserData?._id;
+  const userProfileLink = isOwnPost
+    ? `/profile`
+    : `/users/${createdUserData?._id}`;
 
   const {
     mutate: handleDeletePost,
@@ -274,7 +278,7 @@ export default function NewsFeedHeader({
                 )}
               </div>
               {/* News Feed Dropdown button */}
-              {createdUserData?.email === currentLoginUserEmail && (
+              {isOwnPost && (
                 <Dropdown
                   className="absolute right-[7rem]"
                   style={{ minWidth: "225px" }}
@@ -335,11 +339,7 @@ export default function NewsFeedHeader({
 
             {/* Post Description */}
             <div className="article-content dark:text-gray-300">
-              <div
-                dangerouslySetInnerHTML={{
-                  __html: DOMPurify.sanitize(post?.description as string),
-                }}
-              />
+              <SafeHtml html={post?.description} />
             </div>
           </div>
         </Link>

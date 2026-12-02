@@ -7,6 +7,8 @@ export type TImagesFile = { file: File; id: number };
 export type TImagesPreview = { url: string | ArrayBuffer | null; id: number };
 
 export type TJwtUser = {
+  // present in tokens issued after the email-privacy update
+  _id?: string;
   name: string;
   email: string;
   role: "USER" | "ADMIN";

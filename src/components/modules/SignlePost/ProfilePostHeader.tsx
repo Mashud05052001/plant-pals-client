@@ -24,7 +24,7 @@ import { MdEdit } from "react-icons/md";
 import LoginConfirmationModal from "../../modal/singleModal/LoginConfirmationModal";
 import PartialComponentGlassLoading from "../../shared/loading/PartialCompoentLoading";
 import PremiumLogo from "../../shared/PremiumLogo";
-import DOMPurify from "dompurify";
+import SafeHtml from "../../UI/SafeHtml";
 
 type TProps = {
   post: TPost;
@@ -191,11 +191,7 @@ export default function ProfilePostHeader({
 
             {/* Post Description */}
             <div className="article-content dark:text-gray-300">
-              <div
-                dangerouslySetInnerHTML={{
-                  __html: DOMPurify.sanitize(description as string),
-                }}
-              />
+              <SafeHtml html={description} />
             </div>
           </div>
         </Link>

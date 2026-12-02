@@ -8,27 +8,26 @@ import { sendEmailSchema } from "@/src/schemas/post.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useSendContactEmail } from "@/src/hooks/auth.mutate.hook";
 import { toast } from "sonner";
-import { z } from "zod";
+import envConfig from "@/src/config/envConfig";
 
 const ContactForm = () => {
   const { mutate: handleSendEmail, isLoading } = useSendContactEmail();
 
   const onSubmit: SubmitHandler<FieldValues> = (data) => {
-    const returnEmail = window.prompt(
-      "Please enter your email where the email will be sended. This is for assignment purpose to check email send successfully."
-    );
-    try {
-      z.string().email().parse(returnEmail);
-      const emailData = {
-        userName: data.name,
-        userEmail: data.email,
-        message: data.message,
-        sendToEmail: returnEmail,
-      };
-      handleSendEmail(emailData);
-    } catch (error) {
-      toast.error("Please enter a valid email address");
+    // Messages go to the site's contact inbox (NEXT_PUBLIC_CONTACT_US_EMAIL),
+    // so the visitor is no longer asked for a second email address.
+    const contactUsEmail = envConfig.contactUsEmail;
+    if (!contactUsEmail) {
+      toast.error("Contact form is not available right now. Please try later.");
+      console.error("NEXT_PUBLIC_CONTACT_US_EMAIL is not set in .env");
+      return;
     }
+    handleSendEmail({
+      userName: data.name,
+      userEmail: data.email,
+      message: data.message,
+      sendToEmail: contactUsEmail,
+    });
   };
   return (
     <PPForm onSubmit={onSubmit} resolver={zodResolver(sendEmailSchema)}>

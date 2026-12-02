@@ -26,7 +26,7 @@ import { IoTrashSharp } from "react-icons/io5";
 import { MdEdit } from "react-icons/md";
 import LoginConfirmationModal from "../../modal/singleModal/LoginConfirmationModal";
 import PartialComponentGlassLoading from "../../shared/loading/PartialCompoentLoading";
-import DOMPurify from "dompurify";
+import SafeHtml from "../../UI/SafeHtml";
 
 type TProps = {
   post: TPost;
@@ -45,10 +45,15 @@ export default function SinglePostHeader({ post, loginUserData }: TProps) {
     currentLoginUserEmail &&
     loginUserData?.following.includes((post?.user as TUser)._id);
 
-  const userProfileLink =
-    currentLoginUserEmail === createdUserData?.email
-      ? `/profile`
-      : `/users/${createdUserData?._id}`;
+  // compare by id: the public posts API no longer includes author emails
+  const currentLoginUserId = loginUserData?._id || user?._id || null;
+  const isOwnPost =
+    !!currentLoginUserEmail &&
+    !!currentLoginUserId &&
+    currentLoginUserId === createdUserData?._id;
+  const userProfileLink = isOwnPost
+    ? `/profile`
+    : `/users/${createdUserData?._id}`;
 
   const {
     mutate: handleDeletePost,
@@ -252,7 +257,7 @@ export default function SinglePostHeader({ post, loginUserData }: TProps) {
                   </LoginConfirmationModal>
                 )}
               </div>
-              {createdUserData?.email === currentLoginUserEmail && (
+              {isOwnPost && (
                 <Dropdown
                   className="absolute right-[7rem]"
                   style={{ minWidth: "225px" }}
@@ -310,11 +315,7 @@ export default function SinglePostHeader({ post, loginUserData }: TProps) {
 
           {/* Post Description */}
           <div className="article-content dark:text-gray-300">
-            <div
-              dangerouslySetInnerHTML={{
-                __html: DOMPurify.sanitize(post?.description as string),
-              }}
-            />
+            <SafeHtml html={post?.description} />
           </div>
         </div>
 

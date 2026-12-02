@@ -67,6 +67,12 @@ export const getAccessToken = async () => {
 export const changePasswordService = catchServiceAsync(
   async (payload: FieldValues) => {
     const { data } = await axiosInstance.post("/auth/change-password", payload);
+    // The server logs out all other devices and returns fresh tokens for
+    // this one, so store them to stay logged in here.
+    if (data?.success && data?.data?.accessToken) {
+      cookies().set("accessToken", data.data.accessToken);
+      cookies().set("refreshToken", data.data.refreshToken);
+    }
     return data;
   }
 );

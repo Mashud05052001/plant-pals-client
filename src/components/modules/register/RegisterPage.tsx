@@ -10,15 +10,15 @@ import { FieldValues, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useUserRegister } from "@/src/hooks/auth.mutate.hook";
 import { useUserProvider } from "@/src/context/user.provider";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { getSafeRedirect } from "@/src/utils/safeRedirect";
 import { useEffect } from "react";
 import { FaHome } from "react-icons/fa";
 
 const RegisterPage = () => {
   const { setIsLoading: setUserLoading } = useUserProvider();
   const searchParams = useSearchParams();
-  const router = useRouter();
-  const redirect = searchParams.get("redirect") || "/";
+  const redirect = getSafeRedirect(searchParams.get("redirect"));
   const {
     mutate: handleRegister,
     isLoading,
@@ -36,9 +36,10 @@ const RegisterPage = () => {
   useEffect(() => {
     if (isSuccess) {
       setUserLoading(true);
-      router.replace(redirect);
+      // full page load so the navbar and middleware see the new login
+      window.location.replace(redirect);
     }
-  }, [isSuccess, redirect, router, isLoading]);
+  }, [isSuccess, redirect, isLoading]);
   return (
     <div>
       <CenterContainer className="w-[100vw]">

@@ -279,7 +279,7 @@ const ManagePosts = ({ allPosts }: { allPosts: TPost[] }) => {
             // <Link href={`/users/${(post?.user as TUser)?._id}`}>
             <Link
               href={
-                user?.email === (post?.user as TUser)?.email
+                user?._id && user._id === (post?.user as TUser)?._id
                   ? `/profile`
                   : `/users/${(post?.user as TUser)?._id}`
               }
@@ -291,7 +291,9 @@ const ManagePosts = ({ allPosts }: { allPosts: TPost[] }) => {
                     src: (post?.user as TUser)?.profilePicture,
                   }}
                   name={<strong>{(post?.user as TUser)?.name}</strong>}
-                  description={(post?.user as TUser)?.email}
+                  description={
+                    (post?.user as TUser)?.isVerified ? "Verified" : undefined
+                  }
                 />
               </div>
             </Link>
