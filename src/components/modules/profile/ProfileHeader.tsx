@@ -128,9 +128,10 @@ const ProfileHeader = ({
                       <LuPencil className="size-4" /> Edit profile
                     </span>
                   </EditProfileModel>
-                  <ChangePasswordModel>
+                  <ChangePasswordModel hasPassword={userData?.hasPassword !== false}>
                     <span className={pill}>
-                      <LuKeyRound className="size-4" /> Change password
+                      <LuKeyRound className="size-4" />{" "}
+                      {userData?.hasPassword === false ? "Set password" : "Change password"}
                     </span>
                   </ChangePasswordModel>
                 </>

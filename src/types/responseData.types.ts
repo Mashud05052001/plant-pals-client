@@ -18,6 +18,8 @@ export type TUser = {
   following: string[] | TUser[];
   followers: string[] | TUser[];
   isVerified: boolean;
+  // false for Google/GitHub accounts that haven't set a password (only on /users/me)
+  hasPassword?: boolean;
   verifiedValidity?: Date;
   changePasswordAt?: Date;
   resetPasswordCode?: string;

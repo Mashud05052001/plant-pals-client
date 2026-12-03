@@ -1,6 +1,9 @@
 "use client";
 import { useUserPasswordChange } from "@/src/hooks/auth.mutate.hook";
-import { changePasswordValidationSchema } from "@/src/schemas/auth.schema";
+import {
+  changePasswordValidationSchema,
+  setPasswordValidationSchema,
+} from "@/src/schemas/auth.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ReactNode, useEffect, useState } from "react";
 import { FieldValues, SubmitHandler } from "react-hook-form";
@@ -11,9 +14,11 @@ import ModalContainer from "../ModalContainer";
 
 type TProps = {
   children: ReactNode;
+  // false = Google/GitHub account without a password: "Set a password"
+  hasPassword?: boolean;
 };
 
-const ChangePasswordModel = ({ children }: TProps) => {
+const ChangePasswordModel = ({ children, hasPassword = true }: TProps) => {
   const [openModal, setOpenModal] = useState(false);
   const {
     mutate: handleChangePassword,
@@ -23,9 +28,11 @@ const ChangePasswordModel = ({ children }: TProps) => {
   } = useUserPasswordChange();
 
   const onSubmit: SubmitHandler<FieldValues> = (data) => {
-    console.log(data);
-    handleChangePassword(data);
-    // setOpenModal(false);
+    handleChangePassword(
+      hasPassword
+        ? { oldPassword: data.oldPassword, newPassword: data.newPassword }
+        : { newPassword: data.newPassword }
+    );
   };
   useEffect(() => {
     if (isSuccess) {
@@ -38,7 +45,7 @@ const ChangePasswordModel = ({ children }: TProps) => {
         isOpen={openModal}
         setIsOpen={setOpenModal}
         triggerElement={children}
-        title={"Change Password"}
+        title={hasPassword ? "Change Password" : "Set a Password"}
         backdrop="opaque"
         outsideClickToCloseModal={true}
         hideCloseButton={false}
@@ -46,12 +53,25 @@ const ChangePasswordModel = ({ children }: TProps) => {
       >
         <PPForm
           onSubmit={onSubmit}
-          resolver={zodResolver(changePasswordValidationSchema)}
+          resolver={zodResolver(
+            hasPassword ? changePasswordValidationSchema : setPasswordValidationSchema
+          )}
         >
-          <div className="space-y-4">
-            <PPInput label="Old Password" type="password" name="oldPassword" />
-            <PPInput label="New Password" type="password" name="newPassword" />
-          </div>
+          {hasPassword ? (
+            <div className="space-y-4">
+              <PPInput label="Old Password" type="password" name="oldPassword" />
+              <PPInput label="New Password" type="password" name="newPassword" />
+            </div>
+          ) : (
+            <div className="space-y-4">
+              <p className="text-sm text-gray-500 dark:text-gray-400">
+                You signed up with Google or GitHub. Set a password to also log in
+                with your email.
+              </p>
+              <PPInput label="New Password" type="password" name="newPassword" />
+              <PPInput label="Confirm Password" type="password" name="confirmPassword" />
+            </div>
+          )}
           <div className="relative">
             {error && (
               <small className="font-medium absolute top-6 text-red-600">
@@ -60,7 +80,7 @@ const ChangePasswordModel = ({ children }: TProps) => {
             )}
           </div>
           <PPButton
-            buttonText="Change Password"
+            buttonText={hasPassword ? "Change Password" : "Set Password"}
             className="mt-16"
             isLoading={isLoading}
           />

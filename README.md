@@ -44,7 +44,9 @@
 - Fully **responsive**, from phones to wide screens.
 
 ### 👤 For members (logged in)
-- **Register / log in.** After logging in you return to the page you were on.
+- **Register / log in** with email and password, or **with Google or GitHub** in one click. After logging in you return to the page you were on.
+  - Signing in with Google/GitHub using an email that already has an account links the two.
+  - Google/GitHub accounts can **set a password** from their profile to also log in with email.
 - **Forgot password:** a 6-digit code is emailed to you; enter it to set a new password.
 - **Create posts** with a title, category, rich-text description and 1–4 photos (PNG/JPG, max 3 MB each).
 - **Edit / delete your posts.**
@@ -56,7 +58,7 @@
   - cover banner, avatar and bio
   - stats for posts, followers, following and upvotes
   - tabs for **My posts**, **Favourites** and **Create post**
-  - edit name and bio, change profile picture, change password
+  - edit name and bio, change profile picture, change or set password
 - **User dashboard** (`/user/dashboard`): overview cards, plus tables of **my posts**, **followers** and **followings**.
 - **Get verified:** pay **$5 for one month** through **aamarPay** (Bangladeshi phone number required). Verified members get:
   - a ✅ badge
@@ -234,6 +236,12 @@ src/
 - Logging in calls the API through a **Server Action**.
 - The `accessToken` and `refreshToken` are stored in **cookies**, then the page redirects to where you came from.
 - Server-side requests send `Authorization: Bearer <accessToken>`, read from the cookie.
+
+**Google / GitHub login**
+- The buttons link to `/api/auth/oauth/<provider>`. That route saves a random `state` and the return page in a short-lived HttpOnly cookie, then sends you to the provider.
+- The provider returns you to `/api/auth/oauth/<provider>/callback`. That route checks the `state`, asks the API to verify the code, stores the tokens like a normal login, and redirects you back.
+- No OAuth keys are needed in the website. They live on the server, and the buttons only appear for providers configured there.
+- Errors (cancelled, expired, unverified email) show as a message on the login page.
 
 **Route protection**
 - `src/middleware.ts` checks the token's role:

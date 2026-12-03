@@ -14,7 +14,10 @@ import { getSafeRedirect } from "@/src/utils/safeRedirect";
 import { useEffect } from "react";
 import { FaHome } from "react-icons/fa";
 
-const RegisterPage = () => {
+import type { TOAuthProviders } from "@/src/utils/oauth";
+import SocialLoginButtons from "../login/SocialLoginButtons";
+
+const RegisterPage = ({ socialProviders }: { socialProviders: TOAuthProviders }) => {
   const { setIsLoading: setUserLoading } = useUserProvider();
   const searchParams = useSearchParams();
   const redirect = getSafeRedirect(searchParams.get("redirect"));
@@ -61,6 +64,11 @@ const RegisterPage = () => {
         </p>
 
         <div className="mt-8">
+          <SocialLoginButtons
+            providers={socialProviders}
+            redirect={redirect}
+            action="Sign up"
+          />
           <PPForm
             onSubmit={onSubmit}
             resolver={zodResolver(registerValidationSchema)}

@@ -14,10 +14,14 @@ import PPButton from "../../UI/button/PPButton";
 import PPForm from "../../UI/form/PPForm";
 import PPInput from "../../UI/form/PPInput";
 import { FaHome } from "react-icons/fa";
+import type { TOAuthProviders } from "@/src/utils/oauth";
+import SocialLoginButtons from "./SocialLoginButtons";
 
-const LoginPage = () => {
+const LoginPage = ({ socialProviders }: { socialProviders: TOAuthProviders }) => {
   const searchParams = useSearchParams();
   const redirect = getSafeRedirect(searchParams.get("redirect"));
+  // set by the Google/GitHub login routes when something went wrong
+  const oauthError = searchParams.get("oauthError");
   const { setIsLoading: setUserLoading } = useUserProvider();
   const {
     mutate: handleLogin,
@@ -59,7 +63,21 @@ const LoginPage = () => {
           Your garden friends missed you.
         </p>
 
+        {oauthError && (
+          <p
+            role="alert"
+            className="mt-6 rounded-xl border border-danger-200 bg-danger-50 px-4 py-3 text-sm font-medium text-danger-700 dark:border-danger-900/60 dark:bg-danger-900/20 dark:text-danger-400"
+          >
+            {oauthError}
+          </p>
+        )}
+
         <div className="mt-8">
+          <SocialLoginButtons
+            providers={socialProviders}
+            redirect={redirect}
+            action="Log in"
+          />
           <PPForm
             onSubmit={onSubmit}
             resolver={zodResolver(loginValidationSchema)}

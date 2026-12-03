@@ -50,6 +50,19 @@ export const changePasswordValidationSchema = z
     path: ["newPassword"],
   });
 
+// Google/GitHub accounts setting their first password (no old password)
+export const setPasswordValidationSchema = z
+  .object({
+    newPassword: z
+      .string({ required_error: requiredMsg })
+      .min(6, { message: "*Password must be at least 6 characters" }),
+    confirmPassword: z.string({ required_error: requiredMsg }),
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    message: "Passwords don't match",
+    path: ["confirmPassword"],
+  });
+
 export const forgetPasswordValidationSchema = z.object({
   email: z
     .string({ required_error: requiredMsg })
